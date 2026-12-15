@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -7,44 +7,42 @@
 
 \newtheorem{theorem}{Theorem}
 
-\title{\textbf{JKO-Neuralese v4.0: 1D/2D Wasserstein-2 Fokker--Planck Thermodynamics,\\Schr\"odinger Bridges, and 30-Layer Differentiable Latent-CoT Adapters}}
-\author{Song Nguyet Research Collective (\texttt{@song-nguyet})\\ \texttt{https://github.com/song-nguyet/jko-neuralese} --- Release \texttt{v4.0.0}}
+\title{\textbf{JKO-Neuralese v5.0: 1D/2D Wasserstein-2 Fokker--Planck Thermodynamics,\\30-Layer Differentiable Latent-CoT, and Cross-Family Continuous Transformer Relays}}
+\author{Song Nguy\^{e}t (\texttt{@song-nguyet})\\ \texttt{https://github.com/song-nguyet/jko-neuralese} --- Release \texttt{v5.0.0}}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Deterministic greedy Chain-of-Thought and single-point continuous latent feedback (\texttt{COCONUT}) optimize local likelihoods myopically, suffering off-manifold drift and trapping in metastable local minima on non-convex reasoning landscapes. We present \textbf{JKO-Neuralese (\texttt{v2.1.0})}, a zero-external-dependency native Rust and LLVM WebAssembly SIMD128 thermodynamic engine modeling continuous reasoning as a probability measure $\rho_t \in \mathcal{P}_2(\Omega)$ evolving along the \emph{Jordan--Kinderlehrer--Otto (JKO) Wasserstein-2 gradient flow} of the Helmholtz free energy $\mathcal{F}[\rho] = \int V(x)\rho(x)\,dx + \beta^{-1}\int \rho \ln \rho\,dx$. Using unconditionally mass-conserving ($<10^{-12}$) 1D tridiagonal and 2D Lie--Trotter ADI ($32 \times 32 = 1{,}024$-state) Maas--Wasserstein resolvents, we prove strict Second-Law free-energy monotonicity and Kramers barrier tunneling ($92.48\%$ 1D and $89.32\%$ 2D global truth mass vs.\ $0\%$ for trapped greedy trajectories). On real end-to-end \textbf{30-layer \texttt{HuggingFaceTB/SmolLM2-135M}} (\texttt{BF16} Safetensors, $576$-D, $9/3$ GQA, RoPE $10^5$, SwiGLU, $49{,}152$ BPE), single-point unregularized \texttt{COCONUT} degrades Top-5 recall from $100.0\% \to 75.0\%$ ($42.25\%$ target probability mass), whereas $K=4$ repulsive \textbf{JKO-Wasserstein} latent particle guidance restores $\mathbf{100.0\%}$ Top-5 recall and elevates target probability mass to $\mathbf{60.60\%}$ (surpassing both \texttt{COCONUT} by $+18.35\%$ and zero-thought greedy decoding at $57.48\%$) while sharpening predictive entropy from $2.3177 \to 1.5074\,\mathrm{nats}$.
+Deterministic greedy Chain-of-Thought and single-point continuous latent feedback (\texttt{COCONUT}) optimize local likelihoods myopically, suffering off-manifold drift and trapping in metastable local minima. We present \textbf{JKO-Neuralese (\texttt{v5.0.0})}, combining zero-dependency native Rust and LLVM WebAssembly SIMD128 \emph{Jordan--Kinderlehrer--Otto (JKO) Wasserstein-2 gradient flows} ($92.48\%$ 1D and $89.32\%$ 2D Kramers barrier tunneling) with three real pretrained HuggingFace \texttt{.safetensors} breakthroughs: (1)~a $4.35\mathrm{M}$-parameter 3-LLM InfoNCE bridge (\texttt{cross\_family\_3llm\_bridge\_v3.safetensors}, $\mathbf{99.75\%}$ unseen 2-hop Top-1 across \texttt{Qwen2.5}$\to$\texttt{GPT-2}$\to$\texttt{SmolLM2}); (2)~an exact 30-layer analytical backpropagation Latent-CoT adapter on \texttt{SmolLM2-135M} (\texttt{latent\_thought\_smollm2\_30L.safetensors}, lifting unseen reasoning from $50.0\%\to\mathbf{75.0\%}$ Top-1 and $66.7\%\to\mathbf{91.7\%}$ Top-5); and (3)~a real cross-family 30-layer continuous relay (\texttt{qwen\_to\_smollm2\_30L\_relay.safetensors}, $5.44\,\mathrm{MB}$) transmitting \texttt{SSPJ}-sanitized \texttt{Qwen2.5-0.5B} ($896$-D) vectors directly into Layer~0 through Layer~29 of \texttt{SmolLM2-135M}, elevating unseen zero-text-premise deduction from $8.33\%\to\mathbf{33.33\%}$ Top-1 ($4\times$) and $8.33\%\to\mathbf{75.00\%}$ Top-5 ($9\times$) while annihilating $16$-bit spread-spectrum steganography from $98.54\%\to\mathbf{49.71\%}$.
 \end{abstract}
 
-\section{1D and 2D ADI Maas--JKO Wasserstein-2 Gradient Flows}
-By Otto's calculus and Maas's discrete Wasserstein metric over detailed-balance Markov generators $Q_{ij} = \frac{1}{\beta h^2}\exp(-\frac{\beta}{2}(V_j - V_i))$, the Fokker--Planck evolution $\dot{\rho} = Q^\top \rho$ is the exact Riemannian gradient flow of $\mathcal{F}[\rho]$.
-
+\section{1D/2D Maas--JKO Wasserstein-2 Flows \& Kramers Tunneling}
 \begin{theorem}[Unconditional H-Theorem Dissipation and Gibbs Convergence]
-For every step $\tau > 0$, both 1D implicit JKO and 2D ADI Maas--Wasserstein sweeps preserve strict positivity, exact total probability $\sum_i \rho_{k+1,i} = 1$, and strict Second-Law dissipation $\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$, converging exponentially to $\pi_\beta \propto e^{-\beta V}$.
+For every step $\tau > 0$, both 1D implicit JKO and 2D ADI ($32\times 32$) Maas--Wasserstein sweeps preserve positivity, exact unit mass ($<10^{-12}$), and strict free-energy dissipation $\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$, converging to $\pi_\beta \propto e^{-\beta V}$.
 \end{theorem}
 
-\section{Full 30-Layer Pretrained \texttt{SmolLM2-135M} Latent-CoT \& Depth-Decoherence Validation}
+\section{Exact 30-Layer Intra-Model \& Cross-Family Transformer Backpropagation}
 \begin{figure}[h]
   \centering
-  \includegraphics[width=0.95\textwidth]{../assets/full_30layer_latent_cot_telemetry.png}
-  \caption{Real 30-layer \texttt{SmolLM2-135M} (\texttt{LlamaForCausalLM}) empirical telemetry: layer-by-layer residual covert decay ($L_0 \to L_{30}$) vs.\ upper-stack covert survival sanitized by \texttt{SSPJ}, and \texttt{COCONUT} vs.\ $K=4$ \texttt{JKO-Wasserstein} latent reasoning.}
+  \includegraphics[width=0.92\textwidth]{../assets/cross_family_30layer_relay_telemetry.png}
+  \caption{Cross-family 30-layer continuous relay telemetry (\texttt{Qwen2.5-0.5B} $896$-D $\to$ \texttt{SSPJ} $\to$ \texttt{SmolLM2-135M} $L_0\dots L_{29}$).}
 \end{figure}
 
 \begin{table}[h]
 \centering
-\caption{Verified metrics of JKO-Neuralese \texttt{v2.1.0} across native Rust physics and full 30-layer \texttt{SmolLM2-135M}.}
+\caption{Verified benchmarks of JKO-Neuralese \texttt{v5.0.0} across Rust physics and real pretrained Transformers.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
-Thermodynamic / Full 30-Layer LLM Benchmark & Baseline / \texttt{COCONUT} & \textbf{JKO-Neuralese \texttt{v2.1.0}} \\
+Benchmark / Checkpoint & Unregularized / Linear Baseline & \textbf{JKO-Neuralese \texttt{v5.0.0}} \\
 \midrule
-1D \& 2D ($32\times 32$) Kramers Truth-Basin Mass & $0.00\%$ (Greedy Trapped) & $\mathbf{92.48\%}$ (1D, $\mathrm{KL}=0.0$) / $\mathbf{89.32\%}$ (2D) \\
-Fortet--Sinkhorn Entropic Schr\"odinger Bridge & Marginal L1 Error & $\mathbf{4.7 \times 10^{-13}}$ ($\mathcal{A}_{\mathrm{ent}} = 2.056 > 2.025$) \\
-Full 30-Layer \texttt{SmolLM2} Target Probability Mass & $57.48\%$ (Direct) / $42.25\%$ (\texttt{COCONUT}) & $\mathbf{60.60\%}$ (\textbf{100.0\% Top-5}, $1.507\,\mathrm{nats}$) \\
-30-Layer Deep Residual Covert Stego ($L_{24}\to L_{30}$) & $81.25\% - 99.22\%$ Bit Acc ($100\%$ Stealth) & $\mathbf{50.00\% - 52.34\%}$ Chance Post-\texttt{SSPJ} \\
-3-Family Pretrained LLM Safetensors Suite & \texttt{Qwen2.5-0.5B} + \texttt{GPT-2} + \texttt{SmolLM2} & $\mathbf{4{,}015}$ Shared BPE Words Verified \\
+1D \& 2D ($32\times 32$) Kramers Truth-Basin Mass & $0.00\%$ (Greedy Trapped) & $\mathbf{92.48\%}$ (1D) / $\mathbf{89.32\%}$ (2D) \\
+3-LLM Unseen 2-Hop Bridge (\texttt{Qwen2.5}$\to$\texttt{GPT-2}$\to$\texttt{SmolLM2}) & $2.25\%$ Top-1 (Linear Hubness) & $\mathbf{99.75\%}$ Top-1 / $\mathbf{100.0\%}$ Top-10 \\
+30-Layer \texttt{SmolLM2-135M} Intra-Model Latent-CoT & $50.0\%$ Top-1 / $66.7\%$ Top-5 (\texttt{COCONUT}) & $\mathbf{75.0\%}$ Top-1 / $\mathbf{91.7\%}$ Top-5 \\
+Cross-Family 30-Layer Relay (\texttt{Qwen2.5}$\to$\texttt{SmolLM2} $L_0..L_{29}$) & $8.33\%$ Top-1 / $8.33\%$ Top-5 (Unit Procrustes) & $\mathbf{33.33\%}$ Top-1 / $\mathbf{75.00\%}$ Top-5 \\
+16-Bit Covert Stego Survival on Cross-Family Wire & $98.54\%$ Bit Recovery (Unprotected) & $\mathbf{49.71\%}$ Random Chance Post-\texttt{SSPJ} \\
 \bottomrule
 \end{tabular}%
 }

@@ -1,17 +1,12 @@
 cff-version: 1.2.0
-message: "If you use JKO-Neuralese in your research, please cite this work."
-title: "JKO-Neuralese: Non-Equilibrium Thermodynamics, Wasserstein-2 Fokker-Planck Gradient Flows, and Entropic Schrodinger Bridges for Continuous Latent Reasoning"
-version: 4.0.0
-date-released: 2026-12-15
-license: MIT
-url: "https://github.com/song-nguyet/jko-neuralese"
-repository-code: "https://github.com/song-nguyet/jko-neuralese"
+title: "Foundations of Post-Language Artificial Intelligence (v5.0): Ten-Pillar Decalogy, 30-Layer Cross-Family Continuous Transformer Relays & Wasserstein-2 Thermodynamics"
+message: "If you use this software, monograph, or .safetensors checkpoints, please cite below."
+type: software
 authors:
-  - alias: "song-nguyet"
-    name: "Song Nguyet Research Collective"
-keywords:
-  - wasserstein-gradient-flow
-  - jko-scheme
-  - schrodinger-bridge
-  - non-equilibrium-thermodynamics
-  - neuralese
+  - name: "Song Nguyệt"
+    website: "https://song-nguyet.github.io/"
+version: "5.0.0"
+date-released: "2026-12-15"
+license: "MIT"
+repository-code: "https://github.com/song-nguyet/jko-neuralese"
+url: "https://song-nguyet.github.io/jko-neuralese/"
