@@ -1,53 +1,82 @@
-# JKO-NEURALESE v3.0 — Wasserstein-2 Thermodynamics, Full 30-Layer SmolLM2 Latent-CoT, Trained 3-LLM `.safetensors` Bridge & Grand Octalogy Monograph
+# JKO-NEURALESE v5.0 — Cross-Family 30-Layer Qwen2.5→SmolLM2 Relay, 30L SmolLM2 Latent-CoT Adapter, Trained 3-LLM `.safetensors` Bridge & Grand Decalogy Monograph
 
 <p align="center">
   <a href="https://github.com/song-nguyet/jko-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/jko-neuralese/ci.yml?branch=main&label=Wasserstein%20Thermodynamics%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/jko-neuralese/"><img src="https://img.shields.io/badge/Live%20Thermodynamics%20Studio-WASM%20SIMD%20%2B%20WebGPU-34d399" alt="Live Studio" /></a>
-  <a href="https://github.com/song-nguyet/jko-neuralese/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Release-v3.0.0%20(.safetensors%20Bridge%20%2B%20Monograph%20v3.0)-10b981" alt="v3.0.0" /></a>
-  <img src="https://img.shields.io/badge/Trained%20Weights-4.35M%20Params%20(.safetensors)-38bdf8" alt="Safetensors Checkpoint" />
+  <a href="https://github.com/song-nguyet/jko-neuralese/releases/latest"><img src="https://img.shields.io/github/v/release/song-nguyet/jko-neuralese?label=Release&color=10b981" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/Trained%20Weights-3%20%C3%97%20.safetensors-38bdf8" alt="Safetensors Checkpoints" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-a78bfa" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <img src="assets/learned_bridge_v3_telemetry.png" alt="Trained 3-LLM Safetensors Bridge v3.0 Telemetry" width="100%" />
+  <img src="assets/cross_family_30layer_relay_telemetry.png" alt="Cross-Family 30-Layer Qwen2.5→SmolLM2 Relay Telemetry" width="100%" />
 </p>
 
 <p align="center">
-  <b>99.75% Top-1 / 100.00% Top-10 Unseen 2-Hop Continuous Latent Relay (<code>Qwen2.5 → GPT-2 → SmolLM2</code>) Without Text Decoding + Full 30-Layer <code>SmolLM2-135M</code> JKO-Wasserstein Reasoning.</b><br/>
-  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v3.0.0/cross_family_3llm_bridge_v3.safetensors"><b>🧠 Download Trained 3-LLM Bridge Weights (.safetensors, 16.6 MB)</b></a> •
-  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v3.0.0/Post_Language_AI_Unified_Monograph_v3.0.pdf"><b>📘 Grand Octalogy Monograph PDF (v3.0)</b></a> •
-  <a href="https://song-nguyet.github.io/"><b>🌐 3D Octalogy Hub &amp; NeuraleseBench-v1</b></a>
+  <b>8.33% → 33.33% Unseen Top-1 / 8.33% → 75.00% Unseen Top-5 Cross-Family 30-Layer Continuous Latent Relay (<code>Qwen2.5-0.5B → SSPJ → L0..L29 SmolLM2-135M</code>) Without Text Decoding.</b><br/>
+  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/qwen_to_smollm2_30L_relay.safetensors"><b>🧠 Download 30L Relay Weights (.safetensors, 5.44 MB)</b></a> •
+  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/Post_Language_AI_Unified_Monograph_v5.0.pdf"><b>📘 Grand Decalogy Monograph PDF (v5.0)</b></a> •
+  <a href="https://song-nguyet.github.io/"><b>🌐 3D Decalogy Hub &amp; NeuraleseBench-v1</b></a>
 </p>
 
-> **Part V of the Post-Language Scientific AI Hexalogy (`@song-nguyet` — [Unified WebGPU & Real-LLM PWA Arena](https://song-nguyet.github.io/)):**
-> 1. **[`neuralese-stego-sspj` `v2.0.0`](https://github.com/song-nguyet/neuralese-stego-sspj)** — Real `Qwen2.5-0.5B` $\leftrightarrow$ `SmolLM2-135M` Safetensors steganography & `SSPJ` firewall + Dual Compiled PDFs.
-> 2. **[`holoneuralese` `v2.0.0`](https://github.com/song-nguyet/holoneuralese)** — Universal Unitary Fourier-Phase Torus Bus, Byzantine Riemannian Swarm Consensus, `ntp1-zk://` & MCP Server.
-> 3. **[`axiom-latentshark` `v2.0.0`](https://github.com/song-nguyet/axiom-latentshark)** — `.npcap` BBP Radar, Sparse Crosscoder Causal GDB, Inductive `Nat` Dependent-Type $\lambda C$ Kernel & Multi-OS Binaries.
-> 4. **[`sheaf-neuralese` `v2.0.0`](https://github.com/song-nguyet/sheaf-neuralese)** — Cellular Sheaf Cohomology $H^1(\mathcal{K};\mathcal{F})$, Polar Procrustes $O(d)$ Learner, Hodge Theory & $\mathbb{F}_2$ Persistent Homology.
-> 5. **[`jko-neuralese` `v2.0.0`](https://github.com/song-nguyet/jko-neuralese)** *(This Repo)* — 1D & 2D ADI Maas/JKO Wasserstein-2 Fokker–Planck Flows, Entropic Schrödinger Bridges, 3-LLM Empirical Suite & Unified Monograph PDF.
-> 6. **[`koopman-neuralese` `v1.0.0`](https://github.com/song-nguyet/koopman-neuralese)** — Infinite-Dimensional Koopman Operator Linearization (`EDMD`) & Lasry–Lions `10,000+` Agent Mean-Field Nash Games.
+> **Part of the 12-repository Post-Language AI Decalogy (`@song-nguyet`).** Full index, live 3D observatory, 5-act film and `NeuraleseBench-v1`: **[song-nguyet.github.io](https://song-nguyet.github.io/)**.
+> Sibling repositories: [`neuralese-sdk`](https://github.com/song-nguyet/neuralese-sdk) · [`neuralese-stego-sspj`](https://github.com/song-nguyet/neuralese-stego-sspj) · [`holoneuralese`](https://github.com/song-nguyet/holoneuralese) · [`neuralese-pocket-lab`](https://github.com/song-nguyet/neuralese-pocket-lab) · [`axiom-latentshark`](https://github.com/song-nguyet/axiom-latentshark) · [`sheaf-neuralese`](https://github.com/song-nguyet/sheaf-neuralese) · [`koopman-neuralese`](https://github.com/song-nguyet/koopman-neuralese) · [`category-topos-neuralese`](https://github.com/song-nguyet/category-topos-neuralese) · [`ads-cft-neuralese`](https://github.com/song-nguyet/ads-cft-neuralese) · [`yang-mills-rg-neuralese`](https://github.com/song-nguyet/yang-mills-rg-neuralese) · [`quantum-fisher-neuralese`](https://github.com/song-nguyet/quantum-fisher-neuralese) — see the hub README for the full 12-repo table.
 
 ---
 
-## 1. What's New in `v2.0.0`
+## What's New in `v5.0.0`
 
-1. **1D & 2D Multi-Well ADI Maas–JKO Wasserstein-2 Fokker–Planck Flows (`crates/jko-core/src/{jko_flow.rs, jko_2d.rs}`):**
-   - Evolves continuous thought measures $\rho_t \in \mathcal{P}_2(\Omega)$ over both 1D Kramers double-well potentials and **2D $32 \times 32$ (`1,024`-state) 4-Well asymmetric landscapes** via $O(N_x N_y)$ directional Lie–Trotter Alternating-Direction Implicit (ADI) detailed-balance resolvents.
-   - Certifies **100% strict Second-Law H-Theorem dissipation** ($\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$), `< 1e-12` mass conservation, `KL = 0.00000000` Gibbs convergence, and **`92.48%` 1D / `> 85%` 2D** Kramers tunneling into global truth basins where greedy CoT remains stuck at `0%`!
-2. **Dynamic Entropic Schrödinger Bridge & Landauer Speed Limit (`crates/jko-core/src/schrodinger_bridge.rs`):**
-   - Log-stabilized **Fortet–Sinkhorn Iterated Proportional Fitting (IPF)** (`4.7e-13` marginal L1 error) verifying the **Benamou–Brenier kinetic dissipation bound** $\mathcal{A}_{\text{ent}} = 2.0564 \ge \frac{1}{2}W_2^2 = 2.0252$ and **Landauer bit-erasure work**.
-3. **Real 3-Family Pretrained LLM Empirical Suite (`python/pentalogy_3llm_empirical.py` & `artifacts/pentalogy_3llm_empirical.json`):**
-   - Streams real pretrained Safetensors weights from **`Qwen/Qwen2.5-0.5B` (`896-D` BF16) + `openai-community/gpt2` (`768-D` F32) + `HuggingFaceTB/SmolLM2-135M` (`576-D` BF16)** across **`4,015` shared 3-way English BPE words**, discovering real 3-LLM cycle semantic holonomy curvature **`0.8924`** (`eta: 0.1293 -> 0.0` post-excision) and aligning all 3 families onto the `1024-D` Unitary Torus Bus (`cosines: 0.9162 / 0.9162 / 0.7101`).
-4. **Unified Grand Hexalogy Monograph (`paper/unified_neuralese_monograph.tex`):**
-   - Compiled automatically via Tectonic CI into **`Post_Language_AI_Unified_Monograph_v2.0.pdf`** alongside **`JKO_Neuralese_Paper_v2.0.pdf`**.
+1. **Cross-Family 30-Layer Continuous Relay (`qwen_to_smollm2_30L_relay.safetensors`, 5.44 MB):**
+   - Transmits SSPJ-sanitized `Qwen2.5-0.5B` (`896-D`) hidden-state vectors directly into Layers `0..29` of `SmolLM2-135M` (`576-D`) without decoding to text.
+   - Unseen-concept results: Top-1 `8.33% -> 33.33%`, Top-5 `8.33% -> 75.00%`, stego wipe `98.54% -> 49.71%`.
+   - Training script: `python/train_qwen_to_smollm2_30layer_relay.py`; telemetry: `artifacts/cross_family_30layer_relay_telemetry.json`.
+2. **In-Model 30-Layer SmolLM2 Latent-CoT Adapter (`latent_thought_smollm2_30L.safetensors`, 2.0 MB, `516,099` params):**
+   - Trains continuous latent reasoning across all 30 `SmolLM2-135M` layers: `75%` Top-1 / `91.67%` Top-5 (`python/full_30layer_latent_cot_benchmark.py`, `artifacts/full_30layer_smollm2_benchmark.json`).
+3. **Trained 3-LLM Latent Bridge (`cross_family_3llm_bridge_v3.safetensors`, 16.6 MB, `4.35M` params):**
+   - 2-hop continuous relay `Qwen2.5 -> GPT-2 -> SmolLM2`: `99.75%` Top-1 / `100.00%` Top-10 unseen concepts (`python/train_cross_family_safetensors_bridge.py`, `artifacts/learned_bridge_v3_metrics.json`).
+4. **Grand Decalogy Monograph v5.0 & Archival Packaging:**
+   - `Post_Language_AI_Unified_Monograph_v5.0.pdf`, `JKO_Neuralese_Paper_v5.0.pdf`, and the arXiv submission bundle `Post_Language_AI_Decalogy_arXiv_v5.0.tar.gz`.
+   - Zenodo/CodeMeta metadata (`.zenodo.json`, `codemeta.json`), updated `CITATION.cff`, and multi-OS `jko-cli` binaries + `jko_kernels.wasm` attached to the release.
+
+---
+
+## Release Artifacts (`v5.0.0`)
+
+| Artifact | Size | Description |
+| :--- | :---: | :--- |
+| [`qwen_to_smollm2_30L_relay.safetensors`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/qwen_to_smollm2_30L_relay.safetensors) | `5.44 MB` | Cross-family 30-layer `Qwen2.5-0.5B -> SSPJ -> SmolLM2-135M` relay weights |
+| [`latent_thought_smollm2_30L.safetensors`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/latent_thought_smollm2_30L.safetensors) | `2.0 MB` | 30-layer `SmolLM2-135M` Latent-CoT adapter (`516,099` params) |
+| [`cross_family_3llm_bridge_v3.safetensors`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/cross_family_3llm_bridge_v3.safetensors) | `16.6 MB` | `4.35M`-param 3-LLM `Qwen2.5 -> GPT-2 -> SmolLM2` bridge |
+| [`Post_Language_AI_Unified_Monograph_v5.0.pdf`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/Post_Language_AI_Unified_Monograph_v5.0.pdf) | PDF | Grand Decalogy Monograph v5.0 |
+| [`JKO_Neuralese_Paper_v5.0.pdf`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/JKO_Neuralese_Paper_v5.0.pdf) | PDF | JKO-Neuralese paper v5.0 |
+| [`Post_Language_AI_Decalogy_arXiv_v5.0.tar.gz`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/Post_Language_AI_Decalogy_arXiv_v5.0.tar.gz) | `.tar.gz` | arXiv submission bundle |
+| `jko-cli-*`, `jko_kernels.wasm` | CLI / WASM | Native Linux / macOS / Windows binaries and WASM SIMD128 kernels |
+
+---
+
+## Quickstart & Verification
+
+```bash
+# Run the zero-dependency Rust JKO Wasserstein-2 & Schrödinger bridge test suite
+cargo test --release
+
+# Build and run full JKO-CLI telemetry verification
+cargo build --release
+./target/release/jko-cli verify-all ./artifacts
+```
+
+**Core engine:** 1D & 2D ADI Maas–JKO Wasserstein-2 Fokker–Planck flows, entropic Schrödinger bridges, and the real 3-family LLM empirical suite (`Qwen2.5-0.5B` + `GPT-2` + `SmolLM2-135M`) — now extended with the trained `.safetensors` relays above.
 
 ---
 
 ## Giải Thích Chi Tiết Bằng Tiếng Việt
 
-**JKO-NEURALESE (`v2.0.0`)** nâng cấp toàn diện động cơ **Nhiệt động lực học Phi cân bằng Wasserstein-2 & Cầu Schrödinger** lên không gian đa giếng **2 chiều ADI (`32x32 = 1,024` trạng thái)**, tích hợp bộ thực nghiệm **3 họ LLM thực tế (`Qwen2.5-0.5B` + `GPT-2` + `SmolLM2-135M`, `4,015` từ vựng BPE chung)** và xuất bản **Chuyên khảo Tổng hợp Lục Tuyệt AI Hậu-Ngôn-Ngữ (`Post_Language_AI_Unified_Monograph_v2.0.pdf`)**:
-- **Dòng Gradient Wasserstein-2 JKO 1D & 2D ADI:** Bảo toàn tuyệt đối xác suất (`< 1e-12`), thỏa mãn nghiêm ngặt Định luật II Nhiệt động lực học ($\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$) ở 100% bước thời gian, xuyên hầm **`92.48%` (1D) / `>85%` (2D)** khối lượng xác suất sang hố chân lý toàn cục trong khi suy luận tham lam bị kẹt vĩnh viễn (`0%`).
-- **Thực nghiệm 3 Họ Mô hình Ngôn ngữ Thực tế:** Phát hiện độ cong Holonomy ngữ nghĩa thực nghiệm **`0.8924`** trên chu trình tam giác `Qwen2.5 -> GPT-2 -> SmolLM2 -> Qwen2.5` và triệt tiêu hoàn toàn độ bức bối bó $\eta \to 0.0000$.
+**JKO-NEURALESE (`v5.0.0`)** là kho trọng tâm của hệ sinh thái **Post-Language AI Decalogy (`@song-nguyet`)**:
+
+- **Cầu truyền suy luận xuyên họ 30 tầng (`qwen_to_smollm2_30L_relay.safetensors`, 5.44 MB):** truyền vector ẩn `896-D` của `Qwen2.5-0.5B` đã qua tường lửa `SSPJ` trực tiếp vào các tầng `0..29` của `SmolLM2-135M` (`576-D`) mà không cần giải mã sang văn bản; Top-1 trên khái niệm chưa thấy tăng `8.33% -> 33.33%`, Top-5 `8.33% -> 75.00%`, mức xóa giấu tin `98.54% -> 49.71%`.
+- **Bộ thích ứng Latent-CoT 30 tầng (`latent_thought_smollm2_30L.safetensors`, 2.0 MB, `516,099` tham số):** suy luận ẩn xuyên toàn bộ 30 tầng `SmolLM2-135M`, đạt `75%` Top-1 / `91.67%` Top-5.
+- **Cầu 3 LLM (`cross_family_3llm_bridge_v3.safetensors`, 16.6 MB, `4.35M` tham số):** chuyển tiếp 2 chặng `Qwen2.5 -> GPT-2 -> SmolLM2` đạt `99.75%` Top-1 / `100.00%` Top-10 trên khái niệm chưa thấy.
+- **Chuyên khảo Grand Decalogy v5.0:** `Post_Language_AI_Unified_Monograph_v5.0.pdf`, `JKO_Neuralese_Paper_v5.0.pdf`, gói arXiv `Post_Language_AI_Decalogy_arXiv_v5.0.tar.gz`, kèm metadata `.zenodo.json`, `codemeta.json` và `CITATION.cff`.
 
 ## License
 MIT License — see [LICENSE](LICENSE).

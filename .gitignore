@@ -1,3 +1,5 @@
 /target
 *.o
 *.safetensors
+__pycache__/
+*.pyc
