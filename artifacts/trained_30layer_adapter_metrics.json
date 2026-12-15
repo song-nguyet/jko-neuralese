@@ -1,0 +1,51 @@
+{
+  "experiment": "End-to-End 30-Layer Differentiable Latent-CoT Adapter on SmolLM2-135M (v4.0.0)",
+  "gradient_verification": {
+    "checked_layer_depth": 30,
+    "relative_l2_error": 0.015833
+  },
+  "checkpoint": {
+    "filename": "latent_thought_smollm2_30L.safetensors",
+    "num_tensors": 6,
+    "total_parameters": 516099,
+    "size_bytes": 2065132,
+    "size_mb": 1.97
+  },
+  "training": {
+    "train_tasks": 20,
+    "unseen_test_tasks": 12,
+    "epochs": 12,
+    "runtime_sec": 149.61,
+    "epoch_nll_curve": [
+      1.0468,
+      0.6381,
+      0.4969,
+      0.4831,
+      0.4072,
+      0.409,
+      0.3421,
+      0.3099,
+      0.2795,
+      0.2584,
+      0.2421,
+      0.2267
+    ]
+  },
+  "unseen_held_out_12_tasks": {
+    "raw_coconut": {
+      "mean_target_prob_pct": 40.63,
+      "top1_acc_pct": 50.0,
+      "top5_acc_pct": 66.67
+    },
+    "direct_0hop": {
+      "mean_target_prob_pct": 52.35,
+      "top1_acc_pct": 75.0,
+      "top5_acc_pct": 100.0
+    },
+    "trained_30l_latent_adapter": {
+      "mean_target_prob_pct": 44.51,
+      "top1_acc_pct": 75.0,
+      "top5_acc_pct": 91.67
+    }
+  }
+}

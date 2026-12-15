@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use JKO-Neuralese in your research, please cite this work."
 title: "JKO-Neuralese: Non-Equilibrium Thermodynamics, Wasserstein-2 Fokker-Planck Gradient Flows, and Entropic Schrodinger Bridges for Continuous Latent Reasoning"
-version: 3.0.0
+version: 4.0.0
 date-released: 2026-12-15
 license: MIT
 url: "https://github.com/song-nguyet/jko-neuralese"

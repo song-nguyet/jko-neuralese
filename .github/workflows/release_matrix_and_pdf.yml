@@ -15,29 +15,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile JKO_Neuralese_Paper_v3.0.pdf & Post_Language_AI_Unified_Monograph_v3.0.pdf via Tectonic
+      - name: Compile JKO_Neuralese_Paper_v4.0.pdf & Post_Language_AI_Unified_Monograph_v4.0.pdf via Tectonic
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
           sudo mv tectonic /usr/local/bin/tectonic
           cd paper
           tectonic -X compile main_jko_neuralese.tex
           tectonic -X compile unified_neuralese_monograph.tex
-          cp main_jko_neuralese.pdf ../JKO_Neuralese_Paper_v3.0.pdf
-          cp unified_neuralese_monograph.pdf ../Post_Language_AI_Unified_Monograph_v3.0.pdf
+          cp main_jko_neuralese.pdf ../JKO_Neuralese_Paper_v4.0.pdf
+          cp unified_neuralese_monograph.pdf ../Post_Language_AI_Unified_Monograph_v4.0.pdf
       - uses: actions/upload-artifact@v4
         with:
-          name: jko-neuralese-and-unified-monograph-v30-pdfs
+          name: jko-neuralese-and-unified-monograph-v40-pdfs
           path: |
-            JKO_Neuralese_Paper_v3.0.pdf
-            Post_Language_AI_Unified_Monograph_v3.0.pdf
+            JKO_Neuralese_Paper_v4.0.pdf
+            Post_Language_AI_Unified_Monograph_v4.0.pdf
             docs/jko_kernels.wasm
       - name: Attach Paper PDFs & WASM SIMD Kernel to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v3.0.0"; fi
-          gh release upload "$TAG" JKO_Neuralese_Paper_v3.0.pdf Post_Language_AI_Unified_Monograph_v3.0.pdf docs/jko_kernels.wasm --clobber || true
+          if [ -z "$TAG" ]; then TAG="v4.0.0"; fi
+          gh release upload "$TAG" JKO_Neuralese_Paper_v4.0.pdf Post_Language_AI_Unified_Monograph_v4.0.pdf docs/jko_kernels.wasm --clobber || true
 
   build-native-binaries:
     strategy:
@@ -78,5 +78,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v3.0.0"; fi
+          if [ -z "$TAG" ]; then TAG="v4.0.0"; fi
           gh release upload "$TAG" ${{ matrix.asset }} --clobber || true
