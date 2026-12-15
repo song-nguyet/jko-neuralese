@@ -1,0 +1,20 @@
+name: JKO-Neuralese CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-thermodynamics-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Zero-Dependency Rust JKO Wasserstein-2 & Schrodinger Bridge Tests
+        run: cargo test --release
+      - name: Execute Full JKO-CLI Telemetry Verification
+        run: |
+          cargo build --release
+          ./target/release/jko-cli verify-all ./artifacts
+          cat ./artifacts/jko_telemetry.json

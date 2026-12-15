@@ -1,0 +1,13 @@
+[package]
+name = "jko-cli"
+version = "1.0.0"
+edition = "2021"
+description = "CLI for JKO-Neuralese: Wasserstein-2 Fokker-Planck JKO Flows & Entropic Schrodinger Bridges"
+license = "MIT"
+
+[[bin]]
+name = "jko-cli"
+path = "src/main.rs"
+
+[dependencies]
+jko-core = { path = "../jko-core" }

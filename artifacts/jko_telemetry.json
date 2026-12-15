@@ -1,0 +1,28 @@
+{
+  "engine": "JKO-NEURALESE v1.0.0 Zero-Dependency Rust Thermodynamic & Optimal Transport Core",
+  "runtime_ms": 15.45,
+  "jko_wasserstein_fokker_planck": {
+    "grid_n": 96,
+    "steps": 420,
+    "beta": 3.20,
+    "initial_free_energy": -0.094413,
+    "final_free_energy": -1.263916,
+    "equilibrium_free_energy": -1.263916,
+    "strictly_monotone_h_theorem": true,
+    "max_mass_conservation_error": 0.00000000000057,
+    "final_kl_to_gibbs_boltzmann": 0.00000000,
+    "jko_global_truth_basin_mass_pct": 92.48,
+    "greedy_cot_final_x": -1.0740,
+    "greedy_cot_trapped_in_false_minimum": true
+  },
+  "entropic_schrodinger_bridge": {
+    "num_states": 64,
+    "sinkhorn_ipf_iters": 99,
+    "marginal_l1_error": 0.00000000000047,
+    "squared_wasserstein2_cost": 4.050350,
+    "benamou_brenier_min_dissipation": 2.025175,
+    "actual_entropic_action": 2.056380,
+    "thermodynamic_speed_limit_holds": true,
+    "landauer_bit_erasure_work_nats": 0.503390
+  }
+}

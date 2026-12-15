@@ -1,0 +1,78 @@
+name: Release Multi-OS Binaries & LaTeX Paper PDF
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-paper-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile JKO_Neuralese_Paper_v1.0.pdf via Tectonic
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/tectonic
+          cd paper && tectonic -X compile main_jko_neuralese.tex
+          cp main_jko_neuralese.pdf ../JKO_Neuralese_Paper_v1.0.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jko-neuralese-paper-pdf
+          path: |
+            JKO_Neuralese_Paper_v1.0.pdf
+            docs/jko_kernels.wasm
+      - name: Attach Paper PDF & WASM SIMD Kernel to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          if [ -z "$TAG" ]; then TAG="v1.0.0"; fi
+          gh release upload "$TAG" JKO_Neuralese_Paper_v1.0.pdf docs/jko_kernels.wasm --clobber || true
+
+  build-native-binaries:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            asset: jko-cli-linux-x86_64
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: jko-cli-macos-arm64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: jko-cli-windows-x86_64.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build Zero-Dependency Native Binary
+        shell: bash
+        run: |
+          cargo build --release --target ${{ matrix.target }}
+          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+            cp target/${{ matrix.target }}/release/jko-cli.exe ${{ matrix.asset }}
+          else
+            cp target/${{ matrix.target }}/release/jko-cli ${{ matrix.asset }}
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+      - name: Upload Native Binary to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          if [ -z "$TAG" ]; then TAG="v1.0.0"; fi
+          gh release upload "$TAG" ${{ matrix.asset }} --clobber || true
