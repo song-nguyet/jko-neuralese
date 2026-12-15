@@ -1,6 +1,6 @@
 [package]
 name = "jko-core"
-version = "2.1.0"
+version = "3.0.0"
 edition = "2021"
 description = "Zero-dependency Rust Non-Equilibrium Thermodynamics, Maas/JKO Wasserstein-2 Fokker-Planck Gradient Flows & Dynamic Entropic Schrodinger Bridges for Latent Reasoning"
 license = "MIT"

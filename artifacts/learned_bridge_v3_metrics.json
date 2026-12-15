@@ -1,0 +1,113 @@
+{
+  "experiment": "Learned Cross-Family 3-LLM Residual SiLU-InfoNCE Safetensors Bridge (v3.0.0)",
+  "models": [
+    "Qwen/Qwen2.5-0.5B (896-D)",
+    "openai-community/gpt2 (768-D)",
+    "HuggingFaceTB/SmolLM2-135M (576-D)"
+  ],
+  "dataset": {
+    "total_shared_bpe_words": 4015,
+    "train_words": 3615,
+    "held_out_unseen_test_words": 400
+  },
+  "checkpoint": {
+    "filename": "cross_family_3llm_bridge_v3.safetensors",
+    "num_tensors": 12,
+    "total_parameters": 4349952,
+    "size_bytes": 17401024,
+    "size_mb": 16.59
+  },
+  "training": {
+    "epochs": 55,
+    "batch_size": 256,
+    "temperature": 0.07,
+    "runtime_sec": 244.8,
+    "epoch_infonce_loss_curve": [
+      0.7997,
+      0.1262,
+      0.0737,
+      0.0606,
+      0.0538,
+      0.0481,
+      0.0445,
+      0.0418,
+      0.0416,
+      0.0386,
+      0.0378,
+      0.0357,
+      0.0353,
+      0.0354,
+      0.0344,
+      0.0337,
+      0.0327,
+      0.0314,
+      0.0313,
+      0.0295,
+      0.0287,
+      0.0286,
+      0.0278,
+      0.0286,
+      0.0267,
+      0.0267,
+      0.0267,
+      0.0271,
+      0.0265,
+      0.0262,
+      0.0259,
+      0.0257,
+      0.025,
+      0.0262,
+      0.0242,
+      0.0248,
+      0.0233,
+      0.0241,
+      0.0245,
+      0.024,
+      0.0242,
+      0.0231,
+      0.0239,
+      0.0227,
+      0.023,
+      0.024,
+      0.0232,
+      0.0236,
+      0.0228,
+      0.0228,
+      0.0228,
+      0.0232,
+      0.0234,
+      0.0229,
+      0.0229
+    ]
+  },
+  "held_out_400_evaluation": {
+    "zero_shot_unaligned": {
+      "cosine": -0.0033,
+      "top1_acc_pct": 0.0,
+      "top10_recall_pct": 2.5
+    },
+    "linear_bridge_v2_qwen_to_smol": {
+      "cosine": 0.7189,
+      "top1_acc_pct": 48.0,
+      "top10_recall_pct": 69.5,
+      "full_4015_bank_top10_pct": 56.0
+    },
+    "learned_bridge_v3_qwen_to_smol": {
+      "cosine": 0.7803,
+      "top1_acc_pct": 100.0,
+      "top10_recall_pct": 100.0,
+      "full_4015_bank_top1_pct": 98.25,
+      "full_4015_bank_top10_pct": 100.0
+    },
+    "linear_v2_2hop_qwen_gpt2_smol": {
+      "cosine": 0.5716,
+      "top1_acc_pct": 2.25,
+      "top10_recall_pct": 7.5
+    },
+    "learned_v3_2hop_qwen_gpt2_smol": {
+      "cosine": 0.6762,
+      "top1_acc_pct": 99.75,
+      "top10_recall_pct": 100.0
+    }
+  }
+}

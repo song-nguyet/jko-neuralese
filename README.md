@@ -1,23 +1,22 @@
-# JKO-NEURALESE v2.1 — 1D/2D Wasserstein-2 Thermodynamics, Full 30-Layer SmolLM2 Latent-CoT & Unified Heptalogy Monograph
+# JKO-NEURALESE v3.0 — Wasserstein-2 Thermodynamics, Full 30-Layer SmolLM2 Latent-CoT, Trained 3-LLM `.safetensors` Bridge & Grand Octalogy Monograph
 
 <p align="center">
   <a href="https://github.com/song-nguyet/jko-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/jko-neuralese/ci.yml?branch=main&label=Wasserstein%20Thermodynamics%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/jko-neuralese/"><img src="https://img.shields.io/badge/Live%20Thermodynamics%20Studio-WASM%20SIMD%20%2B%20WebGPU-34d399" alt="Live Studio" /></a>
-  <a href="https://github.com/song-nguyet/jko-neuralese/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/Release-v2.1.0%20(30--Layer%20LLM%20%2B%20Monograph%20v2.1)-10b981" alt="v2.1.0" /></a>
-  <img src="https://img.shields.io/badge/Rust%20Core-Zero%20External%20Crates-fbbf24" alt="Zero External Crates" />
+  <a href="https://github.com/song-nguyet/jko-neuralese/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Release-v3.0.0%20(.safetensors%20Bridge%20%2B%20Monograph%20v3.0)-10b981" alt="v3.0.0" /></a>
+  <img src="https://img.shields.io/badge/Trained%20Weights-4.35M%20Params%20(.safetensors)-38bdf8" alt="Safetensors Checkpoint" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-a78bfa" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <img src="assets/full_30layer_latent_cot_telemetry.png" alt="Full 30-Layer SmolLM2-135M Latent-CoT & Deep Stego Telemetry" width="100%" />
+  <img src="assets/learned_bridge_v3_telemetry.png" alt="Trained 3-LLM Safetensors Bridge v3.0 Telemetry" width="100%" />
 </p>
 
 <p align="center">
-  <b>Why Deterministic Greedy CoT &amp; Single-Point COCONUT Drift or Trap — Solved via 1D/2D JKO Wasserstein-2 Gradient Flows &amp; Verified End-to-End Across All 30 Layers of Pretrained <code>SmolLM2-135M</code>.</b><br/>
-  <a href="https://song-nguyet.github.io/jko-neuralese/"><b>🚀 Launch Live WASM SIMD128 Studio</b></a> •
-  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v2.1.0/JKO_Neuralese_Paper_v2.1.pdf"><b>📄 JKO Paper PDF (v2.1)</b></a> •
-  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v2.1.0/Post_Language_AI_Unified_Monograph_v2.1.pdf"><b>📘 Grand Unified Heptalogy Monograph PDF (v2.1)</b></a> •
-  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet 3D Heptalogy Observatory</b></a>
+  <b>99.75% Top-1 / 100.00% Top-10 Unseen 2-Hop Continuous Latent Relay (<code>Qwen2.5 → GPT-2 → SmolLM2</code>) Without Text Decoding + Full 30-Layer <code>SmolLM2-135M</code> JKO-Wasserstein Reasoning.</b><br/>
+  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v3.0.0/cross_family_3llm_bridge_v3.safetensors"><b>🧠 Download Trained 3-LLM Bridge Weights (.safetensors, 16.6 MB)</b></a> •
+  <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v3.0.0/Post_Language_AI_Unified_Monograph_v3.0.pdf"><b>📘 Grand Octalogy Monograph PDF (v3.0)</b></a> •
+  <a href="https://song-nguyet.github.io/"><b>🌐 3D Octalogy Hub &amp; NeuraleseBench-v1</b></a>
 </p>
 
 > **Part V of the Post-Language Scientific AI Hexalogy (`@song-nguyet` — [Unified WebGPU & Real-LLM PWA Arena](https://song-nguyet.github.io/)):**
