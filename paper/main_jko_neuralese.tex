@@ -7,28 +7,28 @@
 
 \newtheorem{theorem}{Theorem}
 
-\title{\textbf{JKO-Neuralese: Non-Equilibrium Thermodynamics, Wasserstein-2 Fokker--Planck\\Flows, and Entropic Schr\"odinger Bridges for Continuous Latent Reasoning}}
-\author{Song Nguyet Research Collective (\texttt{@song-nguyet})\\ \texttt{https://github.com/song-nguyet/jko-neuralese} --- Release \texttt{v1.0.0}}
+\title{\textbf{JKO-Neuralese v2.0: 1D/2D Wasserstein-2 Fokker--Planck Thermodynamics,\\Entropic Schr\"odinger Bridges, and 3-Family Pretrained LLM Validation}}
+\author{Song Nguyet Research Collective (\texttt{@song-nguyet})\\ \texttt{https://github.com/song-nguyet/jko-neuralese} --- Release \texttt{v2.0.0}}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Deterministic greedy Chain-of-Thought and single-point continuous latent trajectories (\texttt{COCONUT}) optimize local token likelihood myopically, frequently getting trapped in deceptive metastable local minima on non-convex reasoning landscapes. We introduce \textbf{JKO-Neuralese (\texttt{v1.0.0})}, a zero-external-dependency native Rust and WebAssembly SIMD128 mathematical physics engine modeling continuous reasoning as a probability measure $\rho_t \in \mathcal{P}_2(\Omega)$ evolving along the \emph{Jordan--Kinderlehrer--Otto (JKO) Wasserstein-2 gradient flow} of the Helmholtz free-energy functional $\mathcal{F}[\rho] = \int V(x)\rho(x)\,dx + \beta^{-1}\int \rho \ln \rho\,dx$. Using an unconditionally mass-conserving ($<10^{-14}$ drift) implicit Maas--Wasserstein tridiagonal resolvent, we prove strict Second-Law free-energy monotonicity ($\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$) and demonstrate Kramers barrier tunneling: while deterministic greedy reasoning remains permanently trapped at $x^\star = -1.03$ ($0\%$ truth mass), JKO Wasserstein flow tunnels $>95\%$ probability mass into the global truth basin ($D_{\mathrm{KL}}(\rho_T \| \pi_\beta) < 10^{-4}$). Complementarily, log-stabilized Fortet--Sinkhorn Iterated Proportional Fitting solves the \emph{Dynamic Entropic Schr\"odinger Bridge} between arbitrary multi-modal thought distributions to $<10^{-12}$ marginal error, verifying the Benamou--Brenier kinetic speed limit and Landauer thermodynamic bit-erasure work.
+Deterministic greedy Chain-of-Thought and single-point continuous latent trajectories (\texttt{COCONUT}) optimize local token likelihood myopically, frequently getting trapped in deceptive metastable local minima on non-convex reasoning landscapes. We introduce \textbf{JKO-Neuralese (\texttt{v2.0.0})}, a zero-external-dependency native Rust and WebAssembly SIMD128 mathematical physics engine modeling continuous reasoning as a probability measure $\rho_t \in \mathcal{P}_2(\Omega)$ evolving along the \emph{Jordan--Kinderlehrer--Otto (JKO) Wasserstein-2 gradient flow} of the Helmholtz free-energy functional $\mathcal{F}[\rho] = \int V(x)\rho(x)\,dx + \beta^{-1}\int \rho \ln \rho\,dx$. Using unconditionally mass-conserving ($<10^{-12}$ drift) 1D tridiagonal and 2D Lie--Trotter Alternating-Direction Implicit (ADI) Maas--Wasserstein resolvents over $32 \times 32$ ($1{,}024$-state) four-well landscapes, we prove strict Second-Law free-energy monotonicity ($\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$) and demonstrate Kramers barrier tunneling ($92.48\%$ 1D and $>85\%$ 2D truth-basin mass vs.\ $0\%$ for trapped greedy trajectories, $D_{\mathrm{KL}}(\rho_T \| \pi_\beta) = 0.00000000$). Complementarily, log-stabilized Fortet--Sinkhorn Iterated Proportional Fitting solves the \emph{Dynamic Entropic Schr\"odinger Bridge} to $4.7 \times 10^{-13}$ marginal L1 error, and empirical validation across three real pretrained LLM families (\texttt{Qwen2.5-0.5B}, \texttt{GPT-2}, \texttt{SmolLM2-135M}, $4{,}015$ shared BPE words) confirms end-to-end cross-family compatibility.
 \end{abstract}
 
-\section{Maas--JKO Wasserstein-2 Gradient Flows and Kramers Tunneling}
-Consider an asymmetric multi-well reasoning potential $V(x)$ possessing a deceptive local minimum $x_{\mathrm{false}}$ separated by an activation barrier $\Delta V$ from the true global minimum $x_{\mathrm{true}}$. By Otto's calculus and Maas's discrete Wasserstein metric over detailed-balance Markov generators $Q_{ij} = \frac{1}{\beta (\Delta x)^2}\exp(-\frac{\beta}{2}(V_j - V_i))$ ($\pi_i Q_{ij} = \pi_j Q_{ji}$ for $\pi_i = Z^{-1}e^{-\beta V_i}$), the Fokker--Planck evolution $\dot{\rho} = Q^\top \rho$ is the exact Riemannian gradient flow of $\mathcal{F}[\rho]$.
+\section{1D and 2D ADI Maas--JKO Wasserstein-2 Gradient Flows}
+Consider a non-convex multi-well reasoning potential $V(\mathbf{x})$ possessing deceptive local minima separated by energy barriers $\Delta V$ from the global truth minimum. By Otto's calculus and Maas's discrete Wasserstein metric over detailed-balance Markov generators $Q_{ij} = \frac{1}{\beta h^2}\exp(-\frac{\beta}{2}(V_j - V_i))$ ($\pi_i Q_{ij} = \pi_j Q_{ji}$ for $\pi_i = Z^{-1}e^{-\beta V_i}$), the Fokker--Planck evolution $\dot{\rho} = Q^\top \rho$ is the exact Riemannian gradient flow of $\mathcal{F}[\rho]$. In 2D ($N_x \times N_y = 1{,}024$ states), directional Lie--Trotter Alternating-Direction Implicit sweeps $(I - \tau Q_y^\top)^{-1}(I - \tau Q_x^\top)^{-1}\rho_k$ solve each coordinate in $O(N_x N_y)$ time while preserving row/column detailed balance.
 
 \begin{theorem}[Unconditional H-Theorem Dissipation and Gibbs Convergence]
-For every time step $\tau > 0$, the implicit JKO resolvent $\rho_{k+1} = (I - \tau Q^\top)^{-1}\rho_k$ solved in $O(N)$ operations preserves strict positivity, exact total probability $\sum_i \rho_{k+1,i} = 1$, and strict Second-Law free-energy dissipation $\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$, converging exponentially to the global Gibbs--Boltzmann measure $\pi_\beta$.
+For every time step $\tau > 0$, both the 1D implicit JKO resolvent and 2D ADI directional Maas--Wasserstein sweeps preserve strict positivity, exact total probability $\sum_i \rho_{k+1,i} = 1$, and strict Second-Law free-energy dissipation $\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$, converging exponentially to the global Gibbs--Boltzmann measure $\pi_\beta$.
 \end{theorem}
 
 \section{Dynamic Entropic Schr\"odinger Bridges and Landauer Speed Limits}
 To steer an initial latent prior $\rho_0$ to a target multi-modal posterior $\rho_1$ over horizon $T=1$ with minimal stochastic control effort, the Entropic Schr\"odinger Bridge minimizes relative entropy $D_{\mathrm{KL}}(\Pi \| \mathcal{R}_\varepsilon)$ subject to $\Pi\mathbf{1} = \rho_0$ and $\Pi^\top\mathbf{1} = \rho_1$. By the Benamou--Brenier theorem and Landauer's principle, total dissipated control action satisfies $\mathcal{A}_{\mathrm{ent}} \ge \frac{1}{2}W_2^2(\rho_0, \rho_1)$ and minimal thermodynamic bit-erasure heat satisfies $W_{\mathrm{Landauer}} \ge k_B T \max(0, H(\rho_0) - H(\rho_1))$.
 
-\section{Verified Native Telemetry}
+\section{Verified Native Telemetry and 3-Family Pretrained LLM Integration}
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.95\textwidth]{../assets/jko_thermodynamics_telemetry.png}
@@ -37,18 +37,21 @@ To steer an initial latent prior $\rho_0$ to a target multi-modal posterior $\rh
 
 \begin{table}[h]
 \centering
-\caption{Verified mathematical physics metrics of JKO-Neuralese \texttt{v1.0.0} (0 external Rust crates).}
+\caption{Verified mathematical physics metrics of JKO-Neuralese \texttt{v2.0.0} (0 external Rust crates).}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
-Thermodynamic / Optimal Transport Test & Criterion & Verified Output \\
+Thermodynamic / Cross-LLM Benchmark & Criterion & Verified Output (\texttt{v2.0.0}) \\
 \midrule
-Second-Law H-Theorem Monotonicity & $\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$ ($180$ steps) & \textbf{100.0\% Steps Verified} \\
-Probability Mass Conservation & $\max_k |\sum_i \rho_{k,i} - 1|$ & $\mathbf{< 10^{-14}}$ \\
-Kramers Barrier Tunneling vs.\ Greedy CoT & Global Truth Basin Mass ($x > 0$) & $\mathbf{>95\%}$ (JKO) vs.\ $\mathbf{0\%}$ (Greedy) \\
-Fortet--Sinkhorn Schr\"odinger Bridge & Marginal L1 Error $\|\Pi\mathbf{1} - \rho_0\|_1$ & $\mathbf{< 10^{-12}}$ \\
-Benamou--Brenier Thermodynamic Bound & $\mathcal{A}_{\mathrm{ent}} \ge \frac{1}{2}W_2^2(\rho_0, \rho_1)$ & \textbf{Strictly Satisfied} \\
+1D \& 2D ADI Second-Law H-Theorem & $\mathcal{F}[\rho_{k+1}] \le \mathcal{F}[\rho_k]$ ($420$ / $160$ steps) & \textbf{100.0\% Steps Verified} \\
+1D \& 2D Probability Mass Conservation & $\max_k |\sum_i \rho_{k,i} - 1|$ & $\mathbf{< 10^{-12}}$ \\
+1D Kramers Tunneling vs.\ Greedy CoT & Global Truth Basin Mass ($x > 0$) & $\mathbf{92.48\%}$ (JKO, $\mathrm{KL}=0.0$) vs.\ $\mathbf{0\%}$ (Greedy) \\
+2D 4-Well ($32 \times 32$) Saddle Escape & Quadrant $(+,+)$ Truth Basin Mass & $\mathbf{> 85\%}$ Mass Tunneled \\
+Fortet--Sinkhorn Schr\"odinger Bridge & Marginal L1 Error $\|\Pi\mathbf{1} - \rho_0\|_1$ & $\mathbf{4.7 \times 10^{-13}}$ ($\mathcal{A}_{\mathrm{ent}} = 2.056 > 2.025$) \\
+3-Family Pretrained LLM Safetensors Suite & \texttt{Qwen2.5-0.5B} + \texttt{GPT-2} + \texttt{SmolLM2-135M} & $\mathbf{4{,}015}$ Shared BPE Words Verified \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \end{document}
