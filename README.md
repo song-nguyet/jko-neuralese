@@ -21,6 +21,7 @@
 
 > **Part of the 12-repository Post-Language AI Decalogy (`@song-nguyet`).** Full index, live 3D observatory, 5-act film and `NeuraleseBench-v1`: **[song-nguyet.github.io](https://song-nguyet.github.io/)**.
 > Sibling repositories: [`neuralese-sdk`](https://github.com/song-nguyet/neuralese-sdk) · [`neuralese-stego-sspj`](https://github.com/song-nguyet/neuralese-stego-sspj) · [`holoneuralese`](https://github.com/song-nguyet/holoneuralese) · [`neuralese-pocket-lab`](https://github.com/song-nguyet/neuralese-pocket-lab) · [`axiom-latentshark`](https://github.com/song-nguyet/axiom-latentshark) · [`sheaf-neuralese`](https://github.com/song-nguyet/sheaf-neuralese) · [`koopman-neuralese`](https://github.com/song-nguyet/koopman-neuralese) · [`category-topos-neuralese`](https://github.com/song-nguyet/category-topos-neuralese) · [`ads-cft-neuralese`](https://github.com/song-nguyet/ads-cft-neuralese) · [`yang-mills-rg-neuralese`](https://github.com/song-nguyet/yang-mills-rg-neuralese) · [`quantum-fisher-neuralese`](https://github.com/song-nguyet/quantum-fisher-neuralese) — see the hub README for the full 12-repo table.
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is the source of **C01–C05**; **C01–C04** rerun with `make repro`.
 
 ---
 
