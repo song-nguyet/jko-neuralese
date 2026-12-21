@@ -1,5 +1,7 @@
 # JKO-NEURALESE v5.0 — Cross-Family 30-Layer Qwen2.5→SmolLM2 Relay, 30L SmolLM2 Latent-CoT Adapter, Trained 3-LLM `.safetensors` Bridge & Grand Decalogy Monograph
 
+> **Zenodo DOI:** [`10.5281/zenodo.25467830`](https://doi.org/10.5281/zenodo.25467830) (record version `5.0.0`; archived from the archive-only patch release `v5.0.2`).
+
 <p align="center">
   <a href="https://github.com/song-nguyet/jko-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/jko-neuralese/ci.yml?branch=main&label=Wasserstein%20Thermodynamics%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/jko-neuralese/"><img src="https://img.shields.io/badge/Live%20Thermodynamics%20Studio-WASM%20SIMD%20%2B%20WebGPU-34d399" alt="Live Studio" /></a>

@@ -32,6 +32,7 @@ jobs:
             Post_Language_AI_Unified_Monograph_v5.0.pdf
             docs/jko_kernels.wasm
       - name: Attach Paper PDFs & WASM SIMD Kernel to Release
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -73,6 +74,7 @@ jobs:
           name: bin-${{ matrix.asset }}
           path: ${{ matrix.asset }}
       - name: Upload Native Binary to GitHub Release
+        if: github.event_name != 'push'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
