@@ -1,6 +1,6 @@
 {
-  "engine": "JKO-NEURALESE v2.0.0 Zero-Dependency Rust Thermodynamic & Optimal Transport Core",
-  "runtime_ms": 23.57,
+  "engine": "JKO-NEURALESE v5.0.0 Zero-Dependency Rust Thermodynamic & Optimal Transport Core",
+  "runtime_ms": 21.92,
   "jko_wasserstein_fokker_planck": {
     "grid_n": 96,
     "steps": 420,
