@@ -1,5 +1,8 @@
 {
-  "experiment": "End-to-End 30-Layer Differentiable Latent-CoT Adapter on SmolLM2-135M (v4.0.0)",
+  "experiment": "End-to-End 30-Layer Differentiable Latent-CoT Adapter on SmolLM2-135M (v5.0.0)",
+  "input_provenance": "smollm2_token_embeddings_then_30_transformer_layers",
+  "benchmark_scope": "12 hand-authored held-out analogy/deduction probes; single run; no confidence intervals or external reproduction",
+  "baseline_summary": "direct_0hop beats the trained adapter on mean target probability (52.35% vs 44.51%) and Top-5 (100% vs 91.67%); Top-1 ties at 75%",
   "gradient_verification": {
     "checked_layer_depth": 30,
     "relative_l2_error": 0.015833

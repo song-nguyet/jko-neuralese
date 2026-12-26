@@ -2,7 +2,8 @@ r"""
 Train & Export Real Cross-Family 3-LLM Neuralese Bridge Checkpoint (`cross_family_3llm_bridge_v3.safetensors`).
 
 Trains a Residual Gated-SiLU Nonlinear Riemannian Latent Bridge with Symmetric Contrastive InfoNCE
-and Orthogonal Procrustes Warm-Start across real pretrained Safetensors embeddings of THREE LLM families:
+and Orthogonal Procrustes Warm-Start across real pretrained Safetensors **token-embedding rows**
+(not transformer hidden states) of THREE LLM families:
   - Alibaba `Qwen/Qwen2.5-0.5B` (`896-D` BF16)
   - OpenAI `openai-community/gpt2` (`768-D` F32)
   - HuggingFace `HuggingFaceTB/SmolLM2-135M` (`576-D` BF16)
@@ -354,6 +355,7 @@ def main() -> None:
             "format": "pt",
             "architecture": "ResidualSiLUBridge-v3.0",
             "models": "Qwen/Qwen2.5-0.5B <-> openai-community/gpt2 <-> HuggingFaceTB/SmolLM2-135M",
+            "input_provenance": "matched_token_embedding_rows_not_hidden_states",
             "author": "@song-nguyet",
             "total_parameters": str(total_params),
         },
@@ -363,6 +365,8 @@ def main() -> None:
 
     report = {
         "experiment": "Learned Cross-Family 3-LLM Residual SiLU-InfoNCE Safetensors Bridge (v3.0.0)",
+        "input_provenance": "matched_token_embedding_rows_from_qwen25_gpt2_smollm2_not_hidden_states",
+        "evaluation_scope": "400 held-out shared BPE words from a 4,015-word bank; embedding-retrieval evaluation, not end-to-end generation",
         "models": ["Qwen/Qwen2.5-0.5B (896-D)", "openai-community/gpt2 (768-D)", "HuggingFaceTB/SmolLM2-135M (576-D)"],
         "dataset": {"total_shared_bpe_words": 4015, "train_words": 3615, "held_out_unseen_test_words": 400},
         "checkpoint": {

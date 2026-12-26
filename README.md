@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>8.33% → 33.33% Unseen Top-1 / 8.33% → 75.00% Unseen Top-5 Cross-Family 30-Layer Continuous Latent Relay (<code>Qwen2.5-0.5B → SSPJ → L0..L29 SmolLM2-135M</code>) Without Text Decoding.</b><br/>
+  <b>8.33% → 33.33% Top-1 / 8.33% → 75.00% Top-5 on 12 hand-authored held-out probes (<code>Qwen2.5-0.5B token-embedding rows → SSPJ → L0..L29 SmolLM2-135M</code>; no text decoding, single run).</b><br/>
   <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/qwen_to_smollm2_30L_relay.safetensors"><b>🧠 Download 30L Relay Weights (.safetensors, 5.44 MB)</b></a> •
   <a href="https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/Post_Language_AI_Unified_Monograph_v5.0.pdf"><b>📘 Grand Decalogy Monograph PDF (v5.0)</b></a> •
   <a href="https://song-nguyet.github.io/"><b>🌐 3D Decalogy Hub &amp; NeuraleseBench-v1</b></a>
@@ -30,13 +30,14 @@
 ## What's New in `v5.0.0`
 
 1. **Cross-Family 30-Layer Continuous Relay (`qwen_to_smollm2_30L_relay.safetensors`, 5.44 MB):**
-   - Transmits SSPJ-sanitized `Qwen2.5-0.5B` (`896-D`) hidden-state vectors directly into Layers `0..29` of `SmolLM2-135M` (`576-D`) without decoding to text.
-   - Unseen-concept results: Top-1 `8.33% -> 33.33%`, Top-5 `8.33% -> 75.00%`, stego wipe `98.54% -> 49.71%`.
+   - Feeds SSPJ-sanitized `Qwen2.5-0.5B` (`896-D`) **token-embedding rows** (not Qwen transformer hidden states) through a learned `896 -> 576` relay into Layers `0..29` of `SmolLM2-135M` without decoding to text.
+   - On 12 hand-authored analogy probes (single run): Top-1 `8.33% -> 33.33%`, Top-5 `8.33% -> 75.00%`, stego wipe `98.54% -> 49.71%`. The finite-difference gradient check still has `11.23%` relative L2 error, so "analytical backprop" describes the hand-written adjoint, not bit-exact agreement.
    - Training script: `python/train_qwen_to_smollm2_30layer_relay.py`; telemetry: `artifacts/cross_family_30layer_relay_telemetry.json`.
 2. **In-Model 30-Layer SmolLM2 Latent-CoT Adapter (`latent_thought_smollm2_30L.safetensors`, 2.0 MB, `516,099` params):**
-   - Trains continuous latent reasoning across all 30 `SmolLM2-135M` layers: `75%` Top-1 / `91.67%` Top-5 (`python/full_30layer_latent_cot_benchmark.py`, `artifacts/full_30layer_smollm2_benchmark.json`).
+   - Runs a real hand-written 30-layer `SmolLM2-135M` forward/adjoint stack starting from token embeddings, but does **not** beat the direct 0-hop baseline on the 12 hand-authored probes: Top-1 ties at `75%`, Top-5 falls from `100%` to `91.67%`, and mean target probability falls from `52.35%` to `44.51%` (`python/train_smollm2_30layer_latent_cot.py`, `artifacts/trained_30layer_adapter_metrics.json`; gradient-check relative L2 error `1.58%`).
+   - The separate `python/full_30layer_latent_cot_benchmark.py` runs 16 hand-authored probes: direct 0-hop `57.48%` / `100%` Top-5 vs `60.60%` / `100%` for a **heuristic** K=4 particle repulsion/free-energy aggregation, not a trained JKO policy (`artifacts/full_30layer_smollm2_benchmark.json`).
 3. **Trained 3-LLM Latent Bridge (`cross_family_3llm_bridge_v3.safetensors`, 16.6 MB, `4.35M` params):**
-   - 2-hop continuous relay `Qwen2.5 -> GPT-2 -> SmolLM2`: `99.75%` Top-1 / `100.00%` Top-10 unseen concepts (`python/train_cross_family_safetensors_bridge.py`, `artifacts/learned_bridge_v3_metrics.json`).
+   - 2-hop continuous relay over matched **token-embedding matrices** `Qwen2.5 -> GPT-2 -> SmolLM2` (not hidden states or end-to-end generation): `99.75%` Top-1 / `100.00%` Top-10 over 400 held-out BPE words, and `98.25%` / `100%` over the full 4,015-word bank (`python/train_cross_family_safetensors_bridge.py`, `artifacts/learned_bridge_v3_metrics.json`).
 4. **Grand Decalogy Monograph v5.0 & Archival Packaging:**
    - `Post_Language_AI_Unified_Monograph_v5.0.pdf`, `JKO_Neuralese_Paper_v5.0.pdf`, and the arXiv submission bundle `Post_Language_AI_Decalogy_arXiv_v5.0.tar.gz`.
    - Zenodo/CodeMeta metadata (`.zenodo.json`, `codemeta.json`), updated `CITATION.cff`, and multi-OS `jko-cli` binaries + `jko_kernels.wasm` attached to the release.
@@ -70,15 +71,23 @@ cargo build --release
 
 **Core engine:** 1D & 2D ADI Maas–JKO Wasserstein-2 Fokker–Planck flows, entropic Schrödinger bridges, and the real 3-family LLM empirical suite (`Qwen2.5-0.5B` + `GPT-2` + `SmolLM2-135M`) — now extended with the trained `.safetensors` relays above.
 
+## Claim scope & limitations
+
+- The relay and 3-LLM bridge operate on **token-embedding rows**, not Qwen/GPT-2 transformer hidden states or end-to-end autoregressive generation.
+- Relay/adapter benchmarks use 12 hand-authored analogy prompts (full 30-layer benchmark: 16), one run, no confidence intervals or external reproduction.
+- The 30-layer adjoint is hand-written and numerically checked, but not exact: relative L2 errors are `11.23%` for the cross-family relay and `1.58%` for the adapter.
+- The K=4 "JKO-Wasserstein" latent comparison in `full_30layer_latent_cot_benchmark.py` is a heuristic repulsion/Boltzmann free-energy ensemble, not a trained JKO model.
+- Existing `.safetensors` checkpoints were exported before these provenance notes were added; provenance is recorded in the JSON artifacts and future exports.
+
 ---
 
 ## Giải Thích Chi Tiết Bằng Tiếng Việt
 
 **JKO-NEURALESE (`v5.0.0`)** là kho trọng tâm của hệ sinh thái **Post-Language AI Decalogy (`@song-nguyet`)**:
 
-- **Cầu truyền suy luận xuyên họ 30 tầng (`qwen_to_smollm2_30L_relay.safetensors`, 5.44 MB):** truyền vector ẩn `896-D` của `Qwen2.5-0.5B` đã qua tường lửa `SSPJ` trực tiếp vào các tầng `0..29` của `SmolLM2-135M` (`576-D`) mà không cần giải mã sang văn bản; Top-1 trên khái niệm chưa thấy tăng `8.33% -> 33.33%`, Top-5 `8.33% -> 75.00%`, mức xóa giấu tin `98.54% -> 49.71%`.
-- **Bộ thích ứng Latent-CoT 30 tầng (`latent_thought_smollm2_30L.safetensors`, 2.0 MB, `516,099` tham số):** suy luận ẩn xuyên toàn bộ 30 tầng `SmolLM2-135M`, đạt `75%` Top-1 / `91.67%` Top-5.
-- **Cầu 3 LLM (`cross_family_3llm_bridge_v3.safetensors`, 16.6 MB, `4.35M` tham số):** chuyển tiếp 2 chặng `Qwen2.5 -> GPT-2 -> SmolLM2` đạt `99.75%` Top-1 / `100.00%` Top-10 trên khái niệm chưa thấy.
+- **Cầu truyền suy luận xuyên họ 30 tầng (`qwen_to_smollm2_30L_relay.safetensors`, 5.44 MB):** truyền **hàng token embedding `896-D`** của `Qwen2.5-0.5B` (không phải hidden state của transformer Qwen) qua tường lửa `SSPJ` vào các tầng `0..29` của `SmolLM2-135M` (`576-D`); trên 12 prompt analogy thủ công, một lần chạy: Top-1 `8.33% -> 33.33%`, Top-5 `8.33% -> 75.00%`, gradient-check lệch tương đối `11.23%`.
+- **Bộ thích ứng Latent-CoT 30 tầng (`latent_thought_smollm2_30L.safetensors`, 2.0 MB, `516,099` tham số):** chạy forward/adjoint 30 tầng thật từ token embeddings nhưng chưa vượt baseline direct 0-hop: Top-1 hòa `75%`, Top-5 giảm `100% -> 91.67%`, mean target probability giảm `52.35% -> 44.51%`; gradient-check lệch tương đối `1.58%`.
+- **Cầu 3 LLM (`cross_family_3llm_bridge_v3.safetensors`, 16.6 MB, `4.35M` tham số):** chuyển tiếp 2 chặng trên **ma trận token-embedding** khớp BPE `Qwen2.5 -> GPT-2 -> SmolLM2` (không phải hidden state hay sinh văn bản end-to-end), đạt `99.75%` Top-1 / `100.00%` Top-10 trên 400 từ held-out và `98.25%` / `100%` trên toàn bộ 4,015 từ.
 - **Chuyên khảo Grand Decalogy v5.0:** `Post_Language_AI_Unified_Monograph_v5.0.pdf`, `JKO_Neuralese_Paper_v5.0.pdf`, gói arXiv `Post_Language_AI_Decalogy_arXiv_v5.0.tar.gz`, kèm metadata `.zenodo.json`, `codemeta.json` và `CITATION.cff`.
 
 ## License

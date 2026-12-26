@@ -1,5 +1,7 @@
 r"""
-Grand 5-Layer Real 3-LLM Empirical Verification (`Qwen/Qwen2.5-0.5B` + `openai-community/gpt2` + `HuggingFaceTB/SmolLM2-135M`).
+Grand 5-Layer Real 3-LLM Token-Embedding Empirical Verification (`Qwen/Qwen2.5-0.5B` + `openai-community/gpt2` + `HuggingFaceTB/SmolLM2-135M`).
+This suite compares pretrained token-embedding rows across families; it does not run end-to-end
+transformer hidden-state inference or text generation.
 
 Streams real pretrained Safetensors weights & BPE vocabularies from THREE distinct LLM architectures:
   1. Alibaba `Qwen/Qwen2.5-0.5B` (`896-D`, BF16 Safetensors)
@@ -222,6 +224,8 @@ def run_5layer_3llm_experiment() -> Dict[str, object]:
 
     return {
         "experiment": "5-Layer Real 3-Family Pretrained LLM Empirical Suite (v2.0.0)",
+        "input_provenance": "matched_token_embedding_rows_not_transformer_hidden_states",
+        "scope": "token-embedding geometry/alignment experiment across three model families; not end-to-end generation",
         "models": [
             "Qwen/Qwen2.5-0.5B (896-D BF16)",
             "openai-community/gpt2 (768-D F32)",

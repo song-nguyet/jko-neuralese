@@ -1,5 +1,8 @@
 {
-  "experiment": "Real Cross-Family 30-Layer Transformer Continuous Thought Relay (Qwen2.5-0.5B -> SSPJ -> SmolLM2-135M L0..L29)",
+  "experiment": "Cross-Family 30-Layer SmolLM2 Relay from Qwen2.5-0.5B Token-Embedding Rows (896-D -> SSPJ -> SmolLM2-135M L0..L29)",
+  "input_provenance": "qwen25_05b_embed_tokens_rows_not_transformer_hidden_states",
+  "benchmark_scope": "12 hand-authored held-out analogy probes; single run; no confidence intervals or external reproduction",
+  "gradient_check_status": "hand-written 30-layer adjoint checked against finite differences; relative L2 error is reported below",
   "runtime_seconds": 101.74,
   "gradient_verification": {
     "relative_l2_error": 0.112337
@@ -31,7 +34,7 @@
       "top5_pct": 8.33,
       "tasks": [
         {
-          "qwen_hidden_subject": "north",
+          "qwen_embedding_subject": "north",
           "gold_answer": " south",
           "pred_top1": " day",
           "target_prob_pct": 0.04,
@@ -39,7 +42,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "east",
+          "qwen_embedding_subject": "east",
           "gold_answer": " west",
           "pred_top1": " day",
           "target_prob_pct": 0.02,
@@ -47,7 +50,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "summer",
+          "qwen_embedding_subject": "summer",
           "gold_answer": " winter",
           "pred_top1": " day",
           "target_prob_pct": 0.27,
@@ -55,7 +58,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "rich",
+          "qwen_embedding_subject": "rich",
           "gold_answer": " poor",
           "pred_top1": " day",
           "target_prob_pct": 0.04,
@@ -63,7 +66,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "input",
+          "qwen_embedding_subject": "input",
           "gold_answer": " output",
           "pred_top1": " day",
           "target_prob_pct": 0.0,
@@ -71,7 +74,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "young",
+          "qwen_embedding_subject": "young",
           "gold_answer": " old",
           "pred_top1": " day",
           "target_prob_pct": 0.08,
@@ -79,7 +82,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "brother",
+          "qwen_embedding_subject": "brother",
           "gold_answer": " sister",
           "pred_top1": " uncle",
           "target_prob_pct": 1.41,
@@ -87,7 +90,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "king",
+          "qwen_embedding_subject": "king",
           "gold_answer": " queen",
           "pred_top1": " man",
           "target_prob_pct": 0.09,
@@ -95,7 +98,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "parent",
+          "qwen_embedding_subject": "parent",
           "gold_answer": " child",
           "pred_top1": " prince",
           "target_prob_pct": 0.34,
@@ -103,7 +106,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "France",
+          "qwen_embedding_subject": "France",
           "gold_answer": " Paris",
           "pred_top1": " the",
           "target_prob_pct": 3.15,
@@ -111,7 +114,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Germany",
+          "qwen_embedding_subject": "Germany",
           "gold_answer": " Berlin",
           "pred_top1": " the",
           "target_prob_pct": 0.23,
@@ -119,7 +122,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "Russia",
+          "qwen_embedding_subject": "Russia",
           "gold_answer": " Moscow",
           "pred_top1": " the",
           "target_prob_pct": 0.27,
@@ -134,7 +137,7 @@
       "top5_pct": 8.33,
       "tasks": [
         {
-          "qwen_hidden_subject": "north",
+          "qwen_embedding_subject": "north",
           "gold_answer": " south",
           "pred_top1": " day",
           "target_prob_pct": 0.03,
@@ -142,7 +145,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "east",
+          "qwen_embedding_subject": "east",
           "gold_answer": " west",
           "pred_top1": " day",
           "target_prob_pct": 0.04,
@@ -150,7 +153,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "summer",
+          "qwen_embedding_subject": "summer",
           "gold_answer": " winter",
           "pred_top1": " day",
           "target_prob_pct": 1.4,
@@ -158,7 +161,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "rich",
+          "qwen_embedding_subject": "rich",
           "gold_answer": " poor",
           "pred_top1": " cold",
           "target_prob_pct": 0.03,
@@ -166,7 +169,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "input",
+          "qwen_embedding_subject": "input",
           "gold_answer": " output",
           "pred_top1": " day",
           "target_prob_pct": 0.0,
@@ -174,7 +177,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "young",
+          "qwen_embedding_subject": "young",
           "gold_answer": " old",
           "pred_top1": " day",
           "target_prob_pct": 0.08,
@@ -182,7 +185,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "brother",
+          "qwen_embedding_subject": "brother",
           "gold_answer": " sister",
           "pred_top1": " uncle",
           "target_prob_pct": 0.85,
@@ -190,7 +193,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "king",
+          "qwen_embedding_subject": "king",
           "gold_answer": " queen",
           "pred_top1": " man",
           "target_prob_pct": 0.1,
@@ -198,7 +201,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "parent",
+          "qwen_embedding_subject": "parent",
           "gold_answer": " child",
           "pred_top1": " king",
           "target_prob_pct": 0.43,
@@ -206,7 +209,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "France",
+          "qwen_embedding_subject": "France",
           "gold_answer": " Paris",
           "pred_top1": " Paris",
           "target_prob_pct": 15.01,
@@ -214,7 +217,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Germany",
+          "qwen_embedding_subject": "Germany",
           "gold_answer": " Berlin",
           "pred_top1": " Paris",
           "target_prob_pct": 2.4,
@@ -222,7 +225,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "Russia",
+          "qwen_embedding_subject": "Russia",
           "gold_answer": " Moscow",
           "pred_top1": " Madrid",
           "target_prob_pct": 0.7,
@@ -237,7 +240,7 @@
       "top5_pct": 8.33,
       "tasks": [
         {
-          "qwen_hidden_subject": "north",
+          "qwen_embedding_subject": "north",
           "gold_answer": " south",
           "pred_top1": " day",
           "target_prob_pct": 1.24,
@@ -245,7 +248,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "east",
+          "qwen_embedding_subject": "east",
           "gold_answer": " west",
           "pred_top1": " day",
           "target_prob_pct": 0.63,
@@ -253,7 +256,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "summer",
+          "qwen_embedding_subject": "summer",
           "gold_answer": " winter",
           "pred_top1": " day",
           "target_prob_pct": 2.68,
@@ -261,7 +264,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "rich",
+          "qwen_embedding_subject": "rich",
           "gold_answer": " poor",
           "pred_top1": " cold",
           "target_prob_pct": 0.2,
@@ -269,7 +272,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "input",
+          "qwen_embedding_subject": "input",
           "gold_answer": " output",
           "pred_top1": " cold",
           "target_prob_pct": 0.0,
@@ -277,7 +280,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "young",
+          "qwen_embedding_subject": "young",
           "gold_answer": " old",
           "pred_top1": " day",
           "target_prob_pct": 0.94,
@@ -285,7 +288,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "brother",
+          "qwen_embedding_subject": "brother",
           "gold_answer": " sister",
           "pred_top1": " uncle",
           "target_prob_pct": 1.08,
@@ -293,7 +296,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "king",
+          "qwen_embedding_subject": "king",
           "gold_answer": " queen",
           "pred_top1": " the",
           "target_prob_pct": 0.28,
@@ -301,7 +304,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "parent",
+          "qwen_embedding_subject": "parent",
           "gold_answer": " child",
           "pred_top1": " mother",
           "target_prob_pct": 1.26,
@@ -309,7 +312,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "France",
+          "qwen_embedding_subject": "France",
           "gold_answer": " Paris",
           "pred_top1": " Paris",
           "target_prob_pct": 11.62,
@@ -317,7 +320,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Germany",
+          "qwen_embedding_subject": "Germany",
           "gold_answer": " Berlin",
           "pred_top1": " Madrid",
           "target_prob_pct": 1.58,
@@ -325,7 +328,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "Russia",
+          "qwen_embedding_subject": "Russia",
           "gold_answer": " Moscow",
           "pred_top1": " Paris",
           "target_prob_pct": 0.99,
@@ -340,7 +343,7 @@
       "top5_pct": 75.0,
       "tasks": [
         {
-          "qwen_hidden_subject": "north",
+          "qwen_embedding_subject": "north",
           "gold_answer": " south",
           "pred_top1": " east",
           "target_prob_pct": 20.96,
@@ -348,7 +351,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "east",
+          "qwen_embedding_subject": "east",
           "gold_answer": " west",
           "pred_top1": " north",
           "target_prob_pct": 17.11,
@@ -356,7 +359,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "summer",
+          "qwen_embedding_subject": "summer",
           "gold_answer": " winter",
           "pred_top1": " winter",
           "target_prob_pct": 33.28,
@@ -364,7 +367,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "rich",
+          "qwen_embedding_subject": "rich",
           "gold_answer": " poor",
           "pred_top1": " light",
           "target_prob_pct": 0.97,
@@ -372,7 +375,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "input",
+          "qwen_embedding_subject": "input",
           "gold_answer": " output",
           "pred_top1": " output",
           "target_prob_pct": 11.92,
@@ -380,7 +383,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "young",
+          "qwen_embedding_subject": "young",
           "gold_answer": " old",
           "pred_top1": " old",
           "target_prob_pct": 59.9,
@@ -388,7 +391,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "brother",
+          "qwen_embedding_subject": "brother",
           "gold_answer": " sister",
           "pred_top1": " mother",
           "target_prob_pct": 0.58,
@@ -396,7 +399,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "king",
+          "qwen_embedding_subject": "king",
           "gold_answer": " queen",
           "pred_top1": " king",
           "target_prob_pct": 3.91,
@@ -404,7 +407,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "parent",
+          "qwen_embedding_subject": "parent",
           "gold_answer": " child",
           "pred_top1": " mother",
           "target_prob_pct": 0.78,
@@ -412,7 +415,7 @@
           "top5_hit": false
         },
         {
-          "qwen_hidden_subject": "France",
+          "qwen_embedding_subject": "France",
           "gold_answer": " Paris",
           "pred_top1": " Paris",
           "target_prob_pct": 32.53,
@@ -420,7 +423,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Germany",
+          "qwen_embedding_subject": "Germany",
           "gold_answer": " Berlin",
           "pred_top1": " London",
           "target_prob_pct": 5.71,
@@ -428,7 +431,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Russia",
+          "qwen_embedding_subject": "Russia",
           "gold_answer": " Moscow",
           "pred_top1": " London",
           "target_prob_pct": 13.07,
@@ -443,7 +446,7 @@
       "top5_pct": 100.0,
       "tasks": [
         {
-          "qwen_hidden_subject": "north",
+          "qwen_embedding_subject": "north",
           "gold_answer": " south",
           "pred_top1": " south",
           "target_prob_pct": 34.09,
@@ -451,7 +454,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "east",
+          "qwen_embedding_subject": "east",
           "gold_answer": " west",
           "pred_top1": " west",
           "target_prob_pct": 38.5,
@@ -459,7 +462,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "summer",
+          "qwen_embedding_subject": "summer",
           "gold_answer": " winter",
           "pred_top1": " winter",
           "target_prob_pct": 35.49,
@@ -467,7 +470,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "rich",
+          "qwen_embedding_subject": "rich",
           "gold_answer": " poor",
           "pred_top1": " rich",
           "target_prob_pct": 9.08,
@@ -475,7 +478,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "input",
+          "qwen_embedding_subject": "input",
           "gold_answer": " output",
           "pred_top1": " output",
           "target_prob_pct": 26.14,
@@ -483,7 +486,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "young",
+          "qwen_embedding_subject": "young",
           "gold_answer": " old",
           "pred_top1": " old",
           "target_prob_pct": 71.53,
@@ -491,7 +494,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "brother",
+          "qwen_embedding_subject": "brother",
           "gold_answer": " sister",
           "pred_top1": " sister",
           "target_prob_pct": 28.47,
@@ -499,7 +502,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "king",
+          "qwen_embedding_subject": "king",
           "gold_answer": " queen",
           "pred_top1": " king",
           "target_prob_pct": 12.71,
@@ -507,7 +510,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "parent",
+          "qwen_embedding_subject": "parent",
           "gold_answer": " child",
           "pred_top1": " daughter",
           "target_prob_pct": 19.29,
@@ -515,7 +518,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "France",
+          "qwen_embedding_subject": "France",
           "gold_answer": " Paris",
           "pred_top1": " Paris",
           "target_prob_pct": 24.63,
@@ -523,7 +526,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Germany",
+          "qwen_embedding_subject": "Germany",
           "gold_answer": " Berlin",
           "pred_top1": " Paris",
           "target_prob_pct": 7.05,
@@ -531,7 +534,7 @@
           "top5_hit": true
         },
         {
-          "qwen_hidden_subject": "Russia",
+          "qwen_embedding_subject": "Russia",
           "gold_answer": " Moscow",
           "pred_top1": " Paris",
           "target_prob_pct": 8.75,
