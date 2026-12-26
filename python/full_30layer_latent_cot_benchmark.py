@@ -4,7 +4,8 @@ Real Full 30-Layer Pretrained LLM (`HuggingFaceTB/SmolLM2-135M`) Latent-CoT & De
 Executes 100% real 30-layer `LlamaForCausalLM` (`576-D`, `9` Q-heads / `3` KV-heads GQA, `RoPE theta=100,000`,
 `1536-D` SwiGLU MLP, `49,152` BPE vocabulary) forward passes directly from HuggingFace BF16 Safetensors:
   1. Discrete Autoregressive CoT vs. Single-Point Continuous Latent Thought (`COCONUT`) vs.
-     Thermodynamic `JKO-Wasserstein` Interacting Particle Latent Thought (`K=4` particles).
+     a heuristic K=4 particle-repulsion/Boltzmann-free-energy ensemble (labelled
+     `jko_wasserstein_latent` in the artifact for continuity, but not a trained JKO policy).
   2. Layer-by-Layer (`Layer 0 -> Layer 29`) Deep Residual-Stream Spread-Spectrum Null-Space Steganography
      (`16-bit Orthogonal CDMA-STMS`) & Multi-Layer (`L15 + L29`) `SSPJ` Firewall Interdiction.
 """
@@ -115,7 +116,7 @@ class ExactBPETokenizer:
 
 
 class SmolLM2Full30LayerEngine:
-    """Bit-exact 30-layer LlamaForCausalLM (`SmolLM2-135M`) pure-NumPy inference & latent intervention engine."""
+    """Hand-written 30-layer LlamaForCausalLM (`SmolLM2-135M`) pure-NumPy inference & latent intervention engine."""
 
     def __init__(self, st_path: str) -> None:
         self.num_layers = 30
@@ -289,7 +290,7 @@ def render_30layer_figure(report: dict, out_png: str) -> None:
     )
     d.text(
         (28, 50),
-        "Exact 30-Layer LlamaForCausalLM (576-D · 9/3 GQA · RoPE 100k · SwiGLU · 49,152 BPE) — COCONUT vs. JKO-Wasserstein vs. Deep 30-Layer SSPJ",
+        "Hand-Written 30-Layer LlamaForCausalLM (576-D · 9/3 GQA · RoPE 100k · SwiGLU · 49,152 BPE) — COCONUT vs. JKO-Style Heuristic vs. Deep 30-Layer SSPJ",
         fill=(142, 165, 212),
         font=f_mono,
     )
@@ -330,7 +331,7 @@ def render_30layer_figure(report: dict, out_png: str) -> None:
     rows = [
         ("Zero-Thought Direct (0-Hop)", rc["direct_zero_thought"]["mean_target_prob_pct"], rc["direct_zero_thought"]["top5_hit_rate_pct"], (143, 165, 212)),
         ("Single-Point COCONUT Latent", rc["coconut_single_latent"]["mean_target_prob_pct"], rc["coconut_single_latent"]["top5_hit_rate_pct"], (251, 191, 36)),
-        ("JKO-Wasserstein K=4 Ensemble", rc["jko_wasserstein_latent"]["mean_target_prob_pct"], rc["jko_wasserstein_latent"]["top5_hit_rate_pct"], (52, 211, 153)),
+        ("JKO-style K=4 Heuristic", rc["jko_wasserstein_latent"]["mean_target_prob_pct"], rc["jko_wasserstein_latent"]["top5_hit_rate_pct"], (52, 211, 153)),
     ]
     max_p = max(1.0, max(r[1] for r in rows) * 1.2)
     for idx, (label, prob_pct, top5_pct, col) in enumerate(rows):
@@ -438,7 +439,7 @@ def main() -> None:
         coconut_top5.append(1.0 if target_id in np.argsort(logits_c)[-5:] else 0.0)
         coconut_entropies.append(float(-np.sum(pc * np.log(np.clip(pc, 1e-15, 1.0)))))
 
-        # 3. JKO-Wasserstein Thermodynamic Latent Particle Ensemble (K=4 repulsive Wasserstein particles in V_r)
+        # 3. Heuristic K=4 particle-repulsion / Boltzmann free-energy latent ensemble (not a trained JKO model)
         # Explores top-K principal directions with entropic particle repulsion + Boltzmann free-energy aggregation!
         k_part = 4
         particles = []
@@ -580,6 +581,8 @@ def main() -> None:
     n_t = float(len(tasks))
     report = {
         "benchmark": "Full 30-Layer Pretrained SmolLM2-135M (LlamaForCausalLM BF16 Safetensors) Latent-CoT & Deep Stego/SSPJ",
+        "scope": "16 hand-authored probes; single run; no confidence intervals or external reproduction",
+        "jko_wasserstein_method": "heuristic_particle_repulsion_and_boltzmann_free_energy_not_a_trained_jko_policy",
         "model_architecture": {
             "model_id": "HuggingFaceTB/SmolLM2-135M",
             "num_hidden_layers": 30,

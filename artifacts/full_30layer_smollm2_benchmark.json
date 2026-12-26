@@ -1,5 +1,7 @@
 {
   "benchmark": "Full 30-Layer Pretrained SmolLM2-135M (LlamaForCausalLM BF16 Safetensors) Latent-CoT & Deep Stego/SSPJ",
+  "scope": "16 hand-authored probes; single run; no confidence intervals or external reproduction",
+  "jko_wasserstein_method": "heuristic_particle_repulsion_and_boltzmann_free_energy_not_a_trained_jko_policy",
   "model_architecture": {
     "model_id": "HuggingFaceTB/SmolLM2-135M",
     "num_hidden_layers": 30,
