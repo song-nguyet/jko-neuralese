@@ -9,8 +9,8 @@ jobs:
   verify-thermodynamics-core:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - name: Run Zero-Dependency Rust JKO Wasserstein-2 & Schrodinger Bridge Tests
         run: cargo test --release
       - name: Execute Full JKO-CLI Telemetry Verification
@@ -18,3 +18,32 @@ jobs:
           cargo build --release
           ./target/release/jko-cli verify-all ./artifacts
           cat ./artifacts/jko_telemetry.json
+      - name: Enforce committed telemetry drift gate
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          VOLATILE = {'runtime_ms', 'wall_clock_ms', 'elapsed_ms', 'runtime_seconds', 'generated_at'}
+          def clean(x):
+              if isinstance(x, dict):
+                  return {k: clean(v) for k, v in x.items() if k not in VOLATILE}
+              if isinstance(x, list):
+                  return [clean(v) for v in x]
+              return x
+          drift = []
+          for path in sorted(Path('artifacts').rglob('*.json')):
+              try:
+                  committed = json.loads(subprocess.check_output(['git', 'show', f'HEAD:{path.as_posix()}'], text=True))
+              except subprocess.CalledProcessError:
+                  print('WARN untracked artifact', path)
+                  continue
+              current = json.loads(path.read_text())
+              if clean(committed) != clean(current):
+                  drift.append(str(path))
+          if drift:
+              print('Telemetry drift detected (timing fields ignored):')
+              for item in drift:
+                  print(' -', item)
+              sys.exit(1)
+          print('Telemetry artifacts match committed values (timing fields ignored).')
+          PY
