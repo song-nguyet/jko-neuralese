@@ -1,7 +1,7 @@
 r"""
-Train & Certify Real Cross-Family 30-Layer Transformer Continuous Thought Relay
+Train & Evaluate a Cross-Family 30-Layer SmolLM2 Relay from Qwen Token-Embedding Rows
 (`qwen_to_smollm2_30L_relay.safetensors`):
-  Alibaba `Qwen/Qwen2.5-0.5B` (`896-D` BF16)
+  Alibaba `Qwen/Qwen2.5-0.5B` `model.embed_tokens.weight` rows (`896-D` BF16; NOT hidden states)
     --[+ 16-bit Spread-Spectrum Stego Attack]-->
     --[Orthogonal SSPJ Spectral Firewall (r=384)]-->
     --[Differentiable Cross-Family Relay R_theta: R^{896} -> R^{576}]-->
@@ -12,8 +12,9 @@ Zero Leakage Guarantee:
   - `36` relational/deductive tasks (`24` training tasks, `12` strictly held-out UNSEEN test tasks).
   - Neither the subject concepts nor the target answer tokens of the `12` unseen test tasks appear in
     the `24` training tasks OR in the `Qwen2.5 -> SmolLM2` contrastive manifold warm-start!
-  - Trained end-to-end via exact 30-layer analytical Transformer backpropagation (`L29 -> ... -> L0`)
-    through Grouped-Query RoPE Self-Attention, SwiGLU MLPs, and RMSNorms.
+  - Calibrated via a hand-written 30-layer analytical Transformer backward pass (`L29 -> ... -> L0`)
+    through Grouped-Query RoPE Self-Attention, SwiGLU MLPs, and RMSNorms, with a finite-difference
+    gradient check reported in the artifact (the adjoint is approximate, not exact).
 """
 
 from __future__ import annotations
@@ -71,7 +72,7 @@ TRAIN_TASKS: List[Tuple[str, str, str, str]] = [
     ("Copper is to bronze, and iron is to steel, so", "gold", " is to", " silver"),
 ]
 
-# 12 Strictly Held-Out UNSEEN Test Tasks (100% disjoint subjects AND 100% disjoint answers!)
+# 12 hand-authored analogy probes (disjoint subjects/answers; single run, no confidence intervals)
 UNSEEN_TEST_TASKS: List[Tuple[str, str, str, str]] = [
     ("Hot is to cold, and day is to night, so", "north", " is to", " south"),
     ("Hot is to cold, and day is to night, so", "east", " is to", " west"),
@@ -96,7 +97,8 @@ class CrossFamily30LayerRelay:
       `y_unit = y_dir / ||y_dir||_2`
       `c_0 = (y_unit * gamma_metric) * (base_norm * exp(log_scale))`
     Calibrates both cross-family semantic alignment AND Layer-0 Riemannian anisotropy (`gamma_metric`)
-    by exact 30-layer analytical backpropagation (`L29 -> L0`) through `SmolLM2-135M`!
+    by a hand-written 30-layer analytical backward pass (`L29 -> L0`) through `SmolLM2-135M`;
+    the finite-difference check in the telemetry artifact shows this is approximate, not exact.
     """
 
     def __init__(self, bridge: ResidualSiLUBridge, base_norm: float) -> None:
@@ -194,19 +196,19 @@ def render_relay_telemetry(rep: dict, out_png: str) -> None:
 
     d.text(
         (28, 18),
-        "CROSS-FAMILY 30-LAYER TRANSFORMER RELAY: QWEN2.5-0.5B (896-D) -> SSPJ -> SMOLLM2-135M (L0..L29)",
+        "CROSS-FAMILY RELAY: QWEN2.5-0.5B EMBEDDING ROWS (896-D) -> SSPJ -> SMOLLM2-135M L0..L29",
         fill=(238, 244, 255),
         font=f_t,
     )
     d.text(
         (28, 50),
-        f"Zero Text Premise on Wire • 30-Layer Analytical Backprop • 12 Strictly Unseen Test Tasks • {rep['checkpoint']['size_mb']} MB .safetensors",
+        f"Qwen Token-Embedding Rows on Wire • 30-Layer Adjoint (Finite-Diff Checked) • 12 Hand-Authored Probes • {rep['checkpoint']['size_mb']} MB",
         fill=(143, 165, 212),
         font=f_m,
     )
 
     d.rounded_rectangle([28, 86, 635, 550], radius=14, fill=(11, 18, 35), outline=(37, 54, 94), width=2)
-    d.text((48, 102), "1. 30-Layer Analytical Backprop Training NLL (L29 -> L0)", fill=(56, 189, 248), font=f_s)
+    d.text((48, 102), "1. 30-Layer Analytical Backward Pass Training NLL (L29 -> L0)", fill=(56, 189, 248), font=f_s)
     losses = rep["training"]["epoch_nll_curve"]
     gx0, gy0, gx1, gy1 = 78, 150, 608, 475
     d.rectangle([gx0, gy0, gx1, gy1], outline=(35, 52, 90), width=1)
@@ -367,7 +369,7 @@ def main() -> None:
 
     relay = CrossFamily30LayerRelay(bridge, base_norm=native_smol_norm)
 
-    # 3. Exact 30-Layer Analytical vs. Finite-Difference Gradient Check on `gamma_metric`
+    # 3. Hand-written 30-Layer Analytical vs. Finite-Difference Gradient Check on `gamma_metric`
     sample = train_data[0]
     c0_chk, cache_chk = relay.forward(sample["q_sspj"])
     slot_idx = sample["pfx_emb"].shape[0]
@@ -394,7 +396,7 @@ def main() -> None:
     rel_grad_err = float(np.linalg.norm(g_ana - g_fd) / (np.linalg.norm(g_fd) + 1e-9))
     print(f"[GradCheck] 30-Layer Cross-Family Adjoint vs. Finite-Diff Relative L2 Error = {rel_grad_err:.6f}")
 
-    # 4. End-to-End 30-Layer Analytical Backprop Calibration (8 Epochs over 24 Reasoning Tasks)
+    # 4. End-to-End 30-Layer Analytical Backward-Pass Calibration (8 Epochs over 24 Reasoning Tasks)
     epochs = 8
     batch_size = 6
     epoch_losses: List[float] = []
@@ -456,7 +458,7 @@ def main() -> None:
             top5s.append(1.0 if is_t5 else 0.0)
             pred_tok = tok.id_to_tok.get(int(top5_ids[0]), "?").replace("Ġ", " ")
             per_task.append({
-                "qwen_hidden_subject": item["subj"],
+                "qwen_embedding_subject": item["subj"],
                 "gold_answer": item["ans"],
                 "pred_top1": pred_tok,
                 "target_prob_pct": round(p_gold * 100.0, 2),
@@ -495,6 +497,7 @@ def main() -> None:
             "sender_model": "Qwen/Qwen2.5-0.5B (896-D BF16)",
             "receiver_model": "HuggingFaceTB/SmolLM2-135M (30-Layer 576-D BF16)",
             "firewall": "Orthogonal-SSPJ-r384",
+            "input_provenance": "qwen_token_embedding_rows_not_hidden_states",
             "unseen_top1_pct": str(ev_trained["top1_pct"]),
             "unseen_top5_pct": str(ev_trained["top5_pct"]),
         },
@@ -504,7 +507,10 @@ def main() -> None:
     elapsed_s = round(time.perf_counter() - t0, 2)
 
     report = {
-        "experiment": "Real Cross-Family 30-Layer Transformer Continuous Thought Relay (Qwen2.5-0.5B -> SSPJ -> SmolLM2-135M L0..L29)",
+        "experiment": "Cross-Family 30-Layer SmolLM2 Relay from Qwen2.5-0.5B Token-Embedding Rows (896-D -> SSPJ -> SmolLM2-135M L0..L29)",
+        "input_provenance": "qwen25_05b_embed_tokens_rows_not_transformer_hidden_states",
+        "benchmark_scope": "12 hand-authored held-out analogy probes; single run; no confidence intervals or external reproduction",
+        "gradient_check_status": "hand-written 30-layer adjoint checked against finite differences; relative L2 error is reported below",
         "runtime_seconds": elapsed_s,
         "gradient_verification": {
             "relative_l2_error": round(rel_grad_err, 6),

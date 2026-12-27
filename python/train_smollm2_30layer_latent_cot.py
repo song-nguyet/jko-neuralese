@@ -1,6 +1,7 @@
 r"""
-Train Real End-to-End 30-Layer `SmolLM2-135M` Differentiable Latent Thought Adapter
-(`latent_thought_smollm2_30L.safetensors`) via Exact 30-Layer Analytical Transformer Backpropagation!
+Train an End-to-End 30-Layer `SmolLM2-135M` Differentiable Latent Thought Adapter
+(`latent_thought_smollm2_30L.safetensors`) via a hand-written 30-layer analytical backward pass
+(numerically checked; the relative L2 error is reported in the artifact, not claimed exact).
 
 Solves the Off-Manifold Drift failure of zero-shot continuous latent feedback (`COCONUT`) by
 backpropagating cross-entropy + Wasserstein proximal regularization analytically through ALL 30
@@ -51,7 +52,7 @@ def forward_and_backward_30layers(
     target_id: int,
 ) -> Tuple[float, np.ndarray, np.ndarray]:
     """
-    Runs exact 30-layer forward pass AND exact 30-layer analytical backward pass on `embeds: [S, 576]`,
+    Runs a hand-written 30-layer forward pass and analytical backward pass on `embeds: [S, 576]`,
     returning `(cross_entropy_loss, probs_f64, dL_dEmbeds: [S, 576])`!
     """
     h = embeds.astype(np.float32).copy()
@@ -111,7 +112,7 @@ def forward_and_backward_30layers(
     dh = np.zeros_like(h, dtype=np.float32)
     dh[-1:] = backward_rmsnorm(dh_norm[None, :], h_last, engine.final_norm, engine.eps)
 
-    # Exact 30-layer reverse-mode automatic differentiation (`L29 -> L0`)!
+    # Hand-written 30-layer reverse-mode automatic differentiation (`L29 -> L0`)!
     for l_idx in range(engine.num_layers - 1, -1, -1):
         lw = engine.layers[l_idx]
         h_in, qt, kt, vt, probs, h_mid, gate, sig, silu, up = caches[l_idx]
@@ -275,7 +276,7 @@ def render_30l_adapter_telemetry(rep: dict, out_png: str) -> None:
     )
     d.text(
         (28, 50),
-        f"Exact 30-Layer Adjoint Backprop (Finite-Diff Grad RelErr = {rep['gradient_verification']['relative_l2_error']:.2e}) • 12 Unseen Multi-Step Tasks",
+        f"30-Layer Adjoint Backprop (Finite-Diff Grad RelErr = {rep['gradient_verification']['relative_l2_error']:.2e}) • 12 Hand-Authored Probes",
         fill=(143, 165, 212),
         font=f_mono,
     )
@@ -371,7 +372,7 @@ def main() -> None:
         ("Electrons carry a negative charge, and protons carry a positive", " charge"),
     ]
 
-    # 1. Verify Exact 30-Layer Analytical Backward Pass against Numerical Finite Differences!
+    # 1. Check the hand-written 30-Layer Analytical Backward Pass against Numerical Finite Differences
     chk_ids = tok.encode(train_tasks[0][0])
     chk_tgt = tok.encode(train_tasks[0][1])[0]
     chk_emb = engine.embed_tokens[chk_ids].copy()
@@ -486,6 +487,8 @@ def main() -> None:
             "format": "pt",
             "architecture": "DifferentiableJKOCoconutAdapter-30Layer",
             "backbone": "HuggingFaceTB/SmolLM2-135M (All 30 Layers Analytical Adjoint)",
+            "input_provenance": "smollm2_token_embeddings_with_30layer_forward",
+            "gradient_check": "approximate_hand_written_adjoint_checked_against_finite_differences",
             "author": "@song-nguyet",
             "total_parameters": str(tot_params),
         },
@@ -494,7 +497,10 @@ def main() -> None:
     n_keys, _ = verify_safetensors_roundtrip(st_out)
 
     report = {
-        "experiment": "End-to-End 30-Layer Differentiable Latent-CoT Adapter on SmolLM2-135M (v4.0.0)",
+        "experiment": "End-to-End 30-Layer Differentiable Latent-CoT Adapter on SmolLM2-135M (v5.0.0)",
+        "input_provenance": "smollm2_token_embeddings_then_30_transformer_layers",
+        "benchmark_scope": "12 hand-authored held-out analogy/deduction probes; single run; no confidence intervals or external reproduction",
+        "baseline_summary": "direct_0hop beats the trained adapter on mean target probability (52.35% vs 44.51%) and Top-5 (100% vs 91.67%); Top-1 ties at 75%",
         "gradient_verification": {
             "checked_layer_depth": 30,
             "relative_l2_error": round(rel_err, 6),

@@ -1,5 +1,7 @@
 {
   "experiment": "Learned Cross-Family 3-LLM Residual SiLU-InfoNCE Safetensors Bridge (v3.0.0)",
+  "input_provenance": "matched_token_embedding_rows_from_qwen25_gpt2_smollm2_not_hidden_states",
+  "evaluation_scope": "400 held-out shared BPE words from a 4,015-word bank; embedding-retrieval evaluation, not end-to-end generation",
   "models": [
     "Qwen/Qwen2.5-0.5B (896-D)",
     "openai-community/gpt2 (768-D)",

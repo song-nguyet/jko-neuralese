@@ -77,3 +77,5 @@ jobs:
               sys.exit(1)
           print('Telemetry artifacts match committed values (timing fields ignored; rel_tol=1e-4, abs_tol=1e-6).')
           PY
+      - name: Verify claim provenance and scope notes
+        run: python3 -m unittest discover -s tests -v
