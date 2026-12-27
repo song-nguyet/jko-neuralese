@@ -1,5 +1,8 @@
 # JKO-NEURALESE v5.0 — Cross-Family 30-Layer Qwen2.5→SmolLM2 Relay, 30L SmolLM2 Latent-CoT Adapter, Trained 3-LLM `.safetensors` Bridge & Grand Decalogy Monograph
 
+> 📖 **[JKO-Neuralese Explained — full scientific explainer (EN/VI) / Giải thích khoa học đầy đủ song ngữ Anh–Việt](https://song-nguyet.github.io/jko-neuralese-explained.html)** ([mirror in this repo's Pages](https://song-nguyet.github.io/jko-neuralese/explained.html))
+
+
 > **Zenodo DOI:** [`10.5281/zenodo.25467830`](https://doi.org/10.5281/zenodo.25467830) (record version `5.0.0`; archived from the archive-only patch release `v5.0.2`).
 
 <p align="center">
