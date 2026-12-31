@@ -126,3 +126,36 @@ theorem jko_step_strict (k tau x : Rat)
   grind
 
 end Neuralese.JKO
+
+namespace Neuralese.JKO
+
+theorem prox_ne_zero (k tau x : Rat) (hk : 0 < k) (_htau : 0 < tau)
+    (hx : x ≠ 0) (hd : 1 + tau * k ≠ 0) : prox k tau x ≠ 0 := by
+  intro h0
+  have he := prox_eq k tau x hd
+  rw [h0] at he
+  have hz : (0 : Rat) * (1 + tau * k) = 0 := by grind
+  rw [hz] at he
+  exact hx he.symm
+
+theorem jko_trajectory_strict (k tau x : Rat) (hk : 0 < k) (htau : 0 < tau)
+    (hx : x ≠ 0) (hd : 1 + tau * k ≠ 0) :
+    ∀ n : Nat, 0 < n → V k (it (prox k tau) n x) < V k x := by
+  have hnonzero : ∀ n : Nat, it (prox k tau) n x ≠ 0 := by
+    intro n
+    induction n with
+    | zero => simpa [it] using hx
+    | succ n ih =>
+      simp only [it]
+      exact prox_ne_zero k tau (it (prox k tau) n x) hk htau ih hd
+  intro n hn
+  cases n with
+  | zero => grind
+  | succ n =>
+    have hstep := jko_step_strict k tau (it (prox k tau) n x) hk htau (hnonzero n) hd
+    have hk0 : 0 ≤ k := Rat.le_of_lt hk
+    have hle := jko_trajectory_energy_nonincreasing k tau x hk0 htau hd n
+    simp only [it]
+    grind
+
+end Neuralese.JKO
