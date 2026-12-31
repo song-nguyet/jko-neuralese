@@ -89,3 +89,40 @@ theorem gibbs2_unit_mass (z0 z1 : Rat) (h : z0 + z1 ≠ 0) :
   grind
 
 end Neuralese.JKO
+
+namespace Neuralese.JKO
+
+/-- Strict dissipation for the quadratic JKO step when `k > 0` and `x ≠ 0`. -/
+theorem jko_step_strict (k tau x : Rat)
+    (hk : 0 < k) (htau : 0 < tau) (hx : x ≠ 0) (hd : 1 + tau * k ≠ 0) :
+    V k (prox k tau x) < V k x := by
+  have hdiff := jko_dissipation_identity k tau x hd
+  have hk2 : 0 < k^2 := Rat.pow_pos hk
+  have hy : prox k tau x ≠ 0 := by
+    intro h0
+    have he := prox_eq k tau x hd
+    rw [h0] at he
+    have : (0 : Rat) * (1 + tau * k) = 0 := by grind
+    rw [this] at he
+    exact hx he.symm
+  have hy2 : 0 < (prox k tau x)^2 := by
+    by_cases hypos : 0 < prox k tau x
+    · exact Rat.pow_pos hypos
+    · have hnegpos : 0 < -prox k tau x := by grind
+      have hsq : 0 < (-prox k tau x)^2 := Rat.pow_pos hnegpos
+      have he : (-prox k tau x)^2 = (prox k tau x)^2 := by grind
+      rwa [he] at hsq
+  have htk : 0 < tau * k := Rat.mul_pos htau hk
+  have h1 : 0 < 1 + tau * k := by grind
+  have hprod : 0 < tau * k^2 * (prox k tau x)^2 * (1 + tau * k) :=
+    Rat.mul_pos (Rat.mul_pos (Rat.mul_pos htau hk2) hy2) h1
+  have hpos : 0 < tau * k^2 * (prox k tau x)^2 * (1 + tau * k) / 2 :=
+    rat_div_pos hprod rat_two_pos
+  have hdiffpos : 0 < V k x - (V k (prox k tau x) + (prox k tau x - x)^2 / (2 * tau)) := by
+    rw [hdiff]; exact hpos
+  have hcost_nonneg : 0 ≤ (prox k tau x - x)^2 / (2 * tau) :=
+    rat_div_nonneg (rat_sq_nonneg _) (Rat.mul_pos rat_two_pos htau)
+  have hlt : V k (prox k tau x) + (prox k tau x - x)^2 / (2 * tau) < V k x := by grind
+  grind
+
+end Neuralese.JKO
