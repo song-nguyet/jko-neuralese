@@ -158,4 +158,39 @@ theorem jko_trajectory_strict (k tau x : Rat) (hk : 0 < k) (htau : 0 < tau)
     simp only [it]
     grind
 
+/-- Sinkhorn/Gibbs normalisation of a three-outcome Boltzmann density. -/
+def gibbs3 (z0 z1 z2 : Rat) : Rat × Rat × Rat :=
+  if z0 + z1 + z2 = 0 then (0, 0, 0)
+  else (z0 / (z0 + z1 + z2), z1 / (z0 + z1 + z2), z2 / (z0 + z1 + z2))
+
+theorem gibbs3_unit_mass (z0 z1 z2 : Rat) (h : z0 + z1 + z2 ≠ 0) :
+    (gibbs3 z0 z1 z2).1 + (gibbs3 z0 z1 z2).2.1 + (gibbs3 z0 z1 z2).2.2 = 1 := by
+  simp [gibbs3, h]
+  grind
+
+theorem gibbs3_nonneg (z0 z1 z2 : Rat)
+    (h0 : 0 ≤ z0) (h1 : 0 ≤ z1) (h2 : 0 ≤ z2) (h : z0 + z1 + z2 ≠ 0) :
+    0 ≤ (gibbs3 z0 z1 z2).1 ∧
+    0 ≤ (gibbs3 z0 z1 z2).2.1 ∧
+    0 ≤ (gibbs3 z0 z1 z2).2.2 := by
+  have hs : 0 < z0 + z1 + z2 := by grind
+  simp [gibbs3, h]
+  constructor
+  · exact rat_div_nonneg h0 hs
+  constructor
+  · exact rat_div_nonneg h1 hs
+  · exact rat_div_nonneg h2 hs
+
+/-- Forward Fokker–Planck step for a three-cell discretisation preserves total
+mass. -/
+theorem jko_mass_conservation_three
+    (a b c p00 p01 p02 p10 p11 p12 p20 p21 p22 : Rat)
+    (h0 : p00 + p01 + p02 = 1)
+    (h1 : p10 + p11 + p12 = 1)
+    (h2 : p20 + p21 + p22 = 1) :
+    (a * p00 + b * p10 + c * p20) +
+    (a * p01 + b * p11 + c * p21) +
+    (a * p02 + b * p12 + c * p22) = a + b + c := by
+  grind
+
 end Neuralese.JKO
