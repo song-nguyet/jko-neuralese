@@ -193,4 +193,23 @@ theorem jko_mass_conservation_three
     (a * p02 + b * p12 + c * p22) = a + b + c := by
   grind
 
+theorem prox_zero_tau (k x : Rat) : prox k 0 x = x := by
+  simp [prox]
+  grind
+
+theorem prox_zero_k (tau x : Rat) : prox 0 tau x = x := by
+  simp [prox]
+  grind
+
+theorem V_zero (x : Rat) : V 0 x = 0 := by
+  unfold V
+  rw [Rat.div_def]
+  grind
+
+theorem V_nonneg (k x : Rat) (hk : 0 ≤ k) : 0 ≤ V k x := by
+  unfold V
+  apply rat_div_nonneg
+  · exact Rat.mul_nonneg hk (rat_sq_nonneg x)
+  · exact Neuralese.rat_two_pos
+
 end Neuralese.JKO
